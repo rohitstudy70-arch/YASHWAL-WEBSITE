@@ -1776,6 +1776,10 @@ button, input, select, textarea {
   box-shadow: var(--shadow-sm);
 }
 
+.director-photo-wrap--blank {
+  background: #f8fafc;
+}
+
 .director-photo {
   width: 100%;
   height: 100%;
