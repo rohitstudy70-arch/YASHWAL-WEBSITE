@@ -297,7 +297,7 @@ function initYashwalChatbot() {
       q.includes("kon")
     ) {
       appendBotMessage(
-        `<strong>Yashwal Pharmaceutical Private Limited</strong> (Est. 2025) ko hamare 2 Directors lead karte hain:<br><br>• <strong>Ujjwal Kumar (Ujjwal Kumar KK)</strong> — Director<br>• <strong>Yaswant Kumar</strong> — Director<br><br><strong>CIN:</strong> U46497BR2025PTC080559<br><strong>Headquarters:</strong> Aurangabad, Bihar 824102`,
+        `<strong>Yashwal Pharmaceutical Private Limited</strong> (Inc. 10 Dec 2025) ko hamare 2 Directors lead karte hain:<br><br>• <strong>Ujjwal Kumar (Ujjwal Kumar KK)</strong> — Director<br>• <strong>Yaswant Kumar</strong> — Director<br><br><strong>CIN:</strong> U46497BR2025PTC080559<br><strong>GSTIN:</strong> 10AACCY1239L1ZH<br><strong>Registered Office:</strong> Sinha College More, Ramdiha, Aurangabad, Bihar 824102`,
         [
           { label: "Company Vision", prompt: "What is Yashwal vision?" },
           { label: "Contact Directors Desk", prompt: "Contact details" }
@@ -326,7 +326,7 @@ function initYashwalChatbot() {
       q.includes("linkedin")
     ) {
       appendBotMessage(
-        `<strong>Contact Details — YASHWAL PHARMACEUTICAL PRIVATE LIMITED</strong><br><br>• <strong>Phone / WhatsApp:</strong> <a href="tel:+917493074965">7493074965</a>, <a href="tel:+917493074985">7493074985</a><br>• <strong>Official Email:</strong> <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a><br>• <strong>Registered Office:</strong> Aurangabad, Bihar 824102, India<br>• <strong>CIN:</strong> U46497BR2025PTC080559`,
+        `<strong>Contact Details — YASHWAL PHARMACEUTICAL PRIVATE LIMITED</strong><br><br>• <strong>Phone / WhatsApp:</strong> <a href="tel:+917493074965">7493074965</a>, <a href="tel:+917493074985">7493074985</a><br>• <strong>Official Email:</strong> <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a><br>• <strong>Registered Office:</strong> Sinha College More, Ramdiha, Aurangabad, Bihar 824102, India<br>• <strong>CIN:</strong> U46497BR2025PTC080559<br>• <strong>GSTIN:</strong> 10AACCY1239L1ZH`,
         [
           { label: "Directors", prompt: "Who are the directors?" },
           { label: "Request Quote", prompt: "How to request a quote?" }
@@ -361,7 +361,7 @@ function initYashwalChatbot() {
       q.includes("legal")
     ) {
       appendBotMessage(
-        `<strong>Legal Credentials &amp; Partner Onboarding KYC:</strong><br><br>• <strong>CIN:</strong> U46497BR2025PTC080559 (Registered under MCA, India, Est. 2025)<br>• <strong>Quality:</strong> WHO-GMP aligned partner manufacturing &amp; batch COA verification<br><br><strong>Third-Party / PCD Start Karne Ke Liye Required Documents:</strong><br>1. Valid Drug License (Form 20B &amp; 21B) ya Nutraceuticals ke liye FSSAI<br>2. Active GST Registration Certificate<br>3. Company PAN &amp; Authorized Signatory KYC<br>4. Brand Name &amp; Manufacturing / PCD Agreement`,
+        `<strong>Legal Credentials &amp; Partner Onboarding KYC:</strong><br><br>• <strong>CIN:</strong> U46497BR2025PTC080559 (Incorporated 10 Dec 2025, MCA India)<br>• <strong>GSTIN:</strong> 10AACCY1239L1ZH (Regular GST Registration, Bihar)<br>• <strong>Quality:</strong> WHO-GMP aligned partner manufacturing &amp; batch COA verification<br><br><strong>Third-Party / PCD Start Karne Ke Liye Required Documents:</strong><br>1. Valid Drug License (Form 20B &amp; 21B) ya Nutraceuticals ke liye FSSAI<br>2. Active GST Registration Certificate<br>3. Company PAN &amp; Authorized Signatory KYC<br>4. Brand Name &amp; Manufacturing / PCD Agreement`,
         [
           { label: "5-Step Process", prompt: "Third party manufacturing process" },
           { label: "PCD / Distributorship", prompt: "Business opportunities" }

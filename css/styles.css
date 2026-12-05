@@ -1703,13 +1703,13 @@ button, input, select, textarea {
 .director-photo-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 310px;
-  border-radius: 16px;
+  max-width: 280px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1.5px solid var(--line);
-  background: #000d33;
-  margin-bottom: 18px;
+  border: 2px solid var(--line);
+  background: var(--wash);
+  margin: 0 auto 20px;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1718,7 +1718,7 @@ button, input, select, textarea {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: top center;
+  object-position: center top;
   transition: transform 0.35s ease;
 }
 
