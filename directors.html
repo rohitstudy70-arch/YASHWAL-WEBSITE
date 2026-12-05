@@ -423,7 +423,7 @@
     </div>
   </footer>
 
-  <!-- Floating Quick B2B WhatsApp & Call Dock -->
+  <!-- Floating Quick B2B WhatsApp & Assistant Dock -->
   <div class="floating-dock" aria-label="Quick Contact Actions">
     <a
       href="https://wa.me/917493074985?text=Hello%20Yashwal%20Pharmaceutical%20Pvt.%20Ltd.%2C%20I%20would%20like%20to%20inquire%20about%20your%20products%20%2F%20third-party%20manufacturing%20%2F%20partnership."
@@ -437,36 +437,21 @@
       </svg>
       <span>WhatsApp</span>
     </a>
-    <a href="tel:+917493074985" class="floating-b2b-pill" aria-label="Call Yashwal Pharmaceutical at 7493074985">
+    <button
+      type="button"
+      id="chatbotLauncher"
+      class="floating-b2b-pill"
+      aria-expanded="false"
+      aria-controls="chatbotPanel"
+      aria-label="Open Yashwal Assistant Chatbot"
+    >
       <span class="floating-b2b-pill__dot" aria-hidden="true"></span>
-      <span>Call: 7493074985</span>
-    </a>
+      <span>Yashwal Assistant</span>
+    </button>
   </div>
 
-  <!-- Yashwal AI Assistant Chatbot -->
-  <button
-    type="button"
-    id="chatbotLauncher"
-    class="chatbot-launcher"
-    aria-expanded="false"
-    aria-controls="chatbotPanel"
-    aria-label="Open Yashwal Assistant Chatbot"
-  >
-    <span class="chatbot-launcher__icon" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        <path d="M8 10h.01"></path>
-        <path d="M12 10h.01"></path>
-        <path d="M16 10h.01"></path>
-      </svg>
-    </span>
-    <span class="chatbot-launcher__label">
-      <strong>Yashwal Assistant</strong>
-      <small>Ask products, PCD &amp; quotes</small>
-    </span>
-  </button>
-
-  <section
+  <!-- Yashwal AI Assistant Panel -->
+<section
     id="chatbotPanel"
     class="chatbot-panel"
     role="dialog"

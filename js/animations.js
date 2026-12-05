@@ -52,7 +52,7 @@ function initHeroEntranceGSAP(gsap) {
   tl.from(".top-strip", { y: -16, opacity: 0, duration: 0.45 })
     .from(".navbar", { y: -14, opacity: 0, duration: 0.5 }, "-=0.3")
     .from(
-      "#home .eyebrow, #home .hero__title, #home .hero__subtitle, #home .hero__ctas, #home .hero__highlights",
+      "#home .hero__title, #home .eyebrow, #home .hero__cin-row, #home .hero__subtitle, #home .hero__ctas, #home .hero__highlights",
       {
         y: 22,
         opacity: 0,
