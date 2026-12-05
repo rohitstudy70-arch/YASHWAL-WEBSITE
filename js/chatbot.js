@@ -25,6 +25,18 @@ function initYashwalChatbot() {
   async function ensureCatalog() {
     if (catalogCache) return catalogCache;
     try {
+      const previewRaw = localStorage.getItem("yashwal_cms_products_preview");
+      if (previewRaw) {
+        const preview = JSON.parse(previewRaw);
+        if (Array.isArray(preview?.formulations)) {
+          catalogCache = preview.formulations;
+          return catalogCache;
+        }
+      }
+    } catch {
+      // ignore preview errors
+    }
+    try {
       const res = await fetch("data/formulations.json", { cache: "no-store" });
       if (res.ok) {
         const json = await res.json();

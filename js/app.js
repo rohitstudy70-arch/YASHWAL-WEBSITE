@@ -139,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initYear();
   initNavbar();
   initScrollReveal();
+  initDynamicSiteData();
   initCatalog();
   initSpecModal();
   initChecklistCopy();
@@ -347,19 +348,47 @@ function initScrollReveal() {
 /* ==========================================================================
    Modular Formulation Catalog (loads data/formulations.json)
    ========================================================================== */
+function resolveMediaUrl(path) {
+  if (!path) return "";
+  try {
+    const stagedRaw = localStorage.getItem("yashwal_cms_staged_uploads");
+    if (stagedRaw) {
+      const staged = JSON.parse(stagedRaw);
+      if (staged?.[path]?.dataUrl) return staged[path].dataUrl;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return path;
+}
+
 async function initCatalog() {
   try {
-    const response = await fetch("data/formulations.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const previewRaw = localStorage.getItem("yashwal_cms_products_preview");
+    if (previewRaw) {
+      const preview = JSON.parse(previewRaw);
+      if (Array.isArray(preview?.formulations)) {
+        state.formulations = preview.formulations;
+      }
     }
-    const payload = await response.json();
-    state.formulations = Array.isArray(payload.formulations)
-      ? payload.formulations
-      : FALLBACK_FORMULATIONS;
   } catch {
-    // Graceful fallback when opened directly via file:// without a local HTTP server
-    state.formulations = FALLBACK_FORMULATIONS;
+    // ignore storage errors
+  }
+
+  if (!state.formulations.length) {
+    try {
+      const response = await fetch("data/formulations.json", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const payload = await response.json();
+      state.formulations = Array.isArray(payload.formulations)
+        ? payload.formulations
+        : FALLBACK_FORMULATIONS;
+    } catch {
+      // Graceful fallback when opened directly via file:// without a local HTTP server
+      state.formulations = FALLBACK_FORMULATIONS;
+    }
   }
 
   populateTherapeuticOptions(state.formulations);
@@ -486,7 +515,7 @@ function renderCatalog() {
     const matchesTherapeutic =
       state.therapeuticCategory === "All" ||
       item.therapeuticCategory === state.therapeuticCategory;
-    const haystack = `${item.composition} ${item.dosageForm} ${item.subType} ${item.therapeuticCategory} ${item.packSize}`.toLowerCase();
+    const haystack = `${item.id || ""} ${item.brandName || ""} ${item.composition} ${item.dosageForm} ${item.subType} ${item.therapeuticCategory} ${item.packSize}`.toLowerCase();
     const matchesSearch =
       !state.searchQuery || haystack.includes(state.searchQuery);
 
@@ -566,7 +595,7 @@ function createProductCard(item) {
     const media = document.createElement("div");
     media.className = "product-card__media";
     const img = document.createElement("img");
-    img.src = item.image;
+    img.src = resolveMediaUrl(item.image);
     img.alt = item.brandName || item.composition;
     img.loading = "lazy";
     media.appendChild(img);
@@ -690,7 +719,7 @@ function openSpecModal(item) {
     const mediaWrap = document.createElement("div");
     mediaWrap.className = "modal-media";
     const img = document.createElement("img");
-    img.src = item.image;
+    img.src = resolveMediaUrl(item.image);
     img.alt = item.brandName || item.composition;
     mediaWrap.appendChild(img);
     bodyEl.appendChild(mediaWrap);
@@ -886,6 +915,27 @@ function initQuoteForm() {
     const batchQuantity = String(formData.get("batchQuantity") || "").trim();
     const targetComp = String(formData.get("targetComposition") || "").trim();
 
+    // Persist B2B / Career submission cleanly for the Admin Leads Inbox
+    try {
+      const existingLeads = JSON.parse(localStorage.getItem("yashwal_inquiries") || "[]");
+      existingLeads.unshift({
+        id: `LEAD-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        fullName,
+        companyName: company,
+        phone,
+        email,
+        cityState,
+        dosageRequired: dosage,
+        batchQuantity,
+        targetComposition: targetComp,
+        status: "New"
+      });
+      localStorage.setItem("yashwal_inquiries", JSON.stringify(existingLeads.slice(0, 150)));
+    } catch {
+      // ignore storage quota failures
+    }
+
     const quoteSummary = [
       "B2B Third-Party Manufacturing Quote Request - YASHWAL PHARMACEUTICAL PVT. LTD.",
       `Contact: ${fullName} (${company})`,
@@ -931,4 +981,137 @@ function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
+}
+
+/* ==========================================================================
+   Dynamic CMS Site-Data Hydration (Directors, News, Careers & Company Info)
+   ========================================================================== */
+async function initDynamicSiteData() {
+  let siteData = null;
+  try {
+    const previewRaw = localStorage.getItem("yashwal_cms_site_preview");
+    if (previewRaw) {
+      siteData = JSON.parse(previewRaw);
+    }
+  } catch {
+    // ignore preview errors
+  }
+
+  if (!siteData) {
+    try {
+      const res = await fetch("data/site-data.json", { cache: "no-store" });
+      if (res.ok) {
+        siteData = await res.json();
+      }
+    } catch {
+      return;
+    }
+  }
+  if (!siteData) return;
+
+  renderDynamicDirectors(siteData.directors || []);
+  renderDynamicNews(siteData.news || []);
+  renderDynamicCareers(siteData.careers || []);
+  applyCompanyOverrides(siteData.company);
+}
+
+function applyCompanyOverrides(company) {
+  if (!company) return;
+  const taglineEl = document.querySelector(".hero__tagline-eyebrow");
+  if (taglineEl && company.tagline) taglineEl.textContent = company.tagline;
+  const cinEl = document.querySelector(".hero__cin-row");
+  if (cinEl && company.cin) cinEl.textContent = `CIN: ${company.cin}`;
+
+  const footerEmail = document.querySelector('.footer a[href^="mailto:"]');
+  if (footerEmail && company.email) {
+    footerEmail.href = `mailto:${company.email}`;
+    footerEmail.textContent = company.email;
+  }
+  const topPhones = document.querySelectorAll('.top-strip a[href^="tel:"]');
+  if (topPhones[0] && company.phonePrimary) {
+    topPhones[0].href = `tel:+91${company.phonePrimary}`;
+    topPhones[0].textContent = company.phonePrimary;
+  }
+  if (topPhones[1] && company.phoneSecondary) {
+    topPhones[1].href = `tel:+91${company.phoneSecondary}`;
+    topPhones[1].textContent = company.phoneSecondary;
+  }
+}
+
+function renderDynamicDirectors(directors) {
+  const homeGrid = document.getElementById("directorsGridHome");
+  const pageGrid = document.getElementById("directorsGridPage");
+  if (!homeGrid && !pageGrid) return;
+
+  const buildCard = (dir, isFullPage) => {
+    const art = document.createElement("article");
+    art.className = "card tilt-3d director-card";
+    const imgSrc = dir.showPhoto && dir.photo ? resolveMediaUrl(dir.photo) : "";
+    const photoBlock = imgSrc
+      ? `<div class="director-photo-wrap"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(dir.name)} — Director, Yashwal Pharmaceutical Pvt. Ltd." class="director-photo" width="600" height="600" loading="lazy" /><span class="director-photo-badge">${escapeHtml(dir.badge || "Director")}</span></div>`
+      : `<div class="director-photo-wrap director-photo-wrap--blank" aria-label="${escapeHtml(dir.badge || "Director")} photo frame"><span class="director-photo-badge">${escapeHtml(dir.badge || "Director")}</span></div>`;
+
+    const sub = isFullPage ? (dir.pageSubtitle || dir.homeSubtitle || "") : (dir.homeSubtitle || "");
+    const bioHtml = isFullPage && dir.bio ? `<p style="margin-top: 16px; margin-bottom: 0;">${escapeHtml(dir.bio)}</p>` : "";
+    const roleTagHtml = isFullPage ? `<span class="tag tag--teal" style="margin-bottom: 6px;">${escapeHtml(dir.roleTag || "Director")}</span>` : "";
+
+    art.innerHTML = `${photoBlock}<div class="director-card__header"><div class="director-avatar" aria-hidden="true">${escapeHtml(dir.initials || "DIR")}</div><div>${roleTagHtml}<h3 style="margin-bottom: 2px;">${escapeHtml(dir.name)}</h3><p style="margin: 0; font-size: 0.86rem; color: var(--color-text-light);">${escapeHtml(sub)}</p></div></div>${bioHtml}`;
+    return art;
+  };
+
+  if (homeGrid) {
+    homeGrid.innerHTML = "";
+    directors.forEach((d) => homeGrid.appendChild(buildCard(d, false)));
+    if (typeof window.initTiltOnElements === "function") {
+      window.initTiltOnElements(homeGrid.querySelectorAll(".director-card"));
+    }
+  }
+  if (pageGrid) {
+    pageGrid.innerHTML = "";
+    directors.forEach((d) => pageGrid.appendChild(buildCard(d, true)));
+    if (typeof window.initTiltOnElements === "function") {
+      window.initTiltOnElements(pageGrid.querySelectorAll(".director-card"));
+    }
+  }
+}
+
+function renderDynamicNews(news) {
+  const grid = document.getElementById("newsGrid");
+  if (!grid || !news.length) return;
+  grid.innerHTML = "";
+  news.forEach((item) => {
+    const art = document.createElement("article");
+    art.className = "card tilt-3d";
+    const tagCls = item.tagVariant ? `tag ${item.tagVariant}` : "tag";
+    art.innerHTML = `<span class="${escapeHtml(tagCls)}" style="margin-bottom: 12px;">${escapeHtml(item.tag)}</span><h3 class="card__title">${escapeHtml(item.title)}</h3><p class="card__text">${escapeHtml(item.text)}</p>`;
+    grid.appendChild(art);
+  });
+  if (typeof window.initTiltOnElements === "function") {
+    window.initTiltOnElements(grid.querySelectorAll(".card"));
+  }
+}
+
+function renderDynamicCareers(careers) {
+  const grid = document.getElementById("careersGrid");
+  if (!grid || !careers.length) return;
+  grid.innerHTML = "";
+  careers.forEach((job) => {
+    const art = document.createElement("article");
+    art.className = "card tilt-3d";
+    const tagCls = job.tagVariant ? `tag ${job.tagVariant}` : "tag";
+    const roleAttr = job.roleValue || job.title;
+    art.innerHTML = `<span class="${escapeHtml(tagCls)}" style="margin-bottom: 10px;">${escapeHtml(job.tag)}</span><h3 class="card__title">${escapeHtml(job.title)}</h3><p class="card__text">${escapeHtml(job.text)}</p><button type="button" class="cap-card__link career-apply-btn" data-role="${escapeHtml(roleAttr)}" style="margin-top: 14px;">Apply for This Role →</button>`;
+    grid.appendChild(art);
+  });
+
+  grid.querySelectorAll(".career-apply-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const role = btn.dataset.role || "Pharmaceutical Role";
+      window.location.href = `contact.html?intent=career&role=${encodeURIComponent(role)}`;
+    });
+  });
+
+  if (typeof window.initTiltOnElements === "function") {
+    window.initTiltOnElements(grid.querySelectorAll(".card"));
+  }
 }

@@ -1,0 +1,102 @@
+{
+  "lastUpdated": "2026-12-06",
+  "company": {
+    "name": "YASHWAL PHARMACEUTICAL PRIVATE LIMITED",
+    "tagline": "Trusted Healthcare for a Better Tomorrow.",
+    "cin": "U46497BR2025PTC080559",
+    "gstin": "10AACCY1239L1ZH",
+    "incorporationDate": "10 December 2025",
+    "address": "Sinha College More, Ramdiha, S. S. College, Aurangabad, Bihar 824102",
+    "phonePrimary": "7493074965",
+    "phoneSecondary": "7493074985",
+    "whatsappNumber": "917493074985",
+    "email": "Info.yashwalpharma@zohomail.in",
+    "social": {
+      "instagram": "https://www.instagram.com/yashwalpharma",
+      "facebook": "https://www.facebook.com/yashwalpharmaceutical",
+      "linkedin": "https://www.linkedin.com/company/yashwal-pharmaceutical-pvt-ltd/"
+    }
+  },
+  "directors": [
+    {
+      "id": "DIR-001",
+      "name": "Ujjwal Kumar",
+      "homeSubtitle": "Ujjwal Kumar KK • Brand Strategy & Compliance",
+      "pageSubtitle": "Ujjwal Kumar KK • Yashwal Pharmaceutical Pvt. Ltd.",
+      "badge": "Founder & Director",
+      "roleTag": "Director",
+      "initials": "UK",
+      "photo": "",
+      "showPhoto": false,
+      "bio": "Co-leading Yashwal Pharmaceutical Private Limited since its founding in 2025, overseeing brand strategy, WHO-GMP third-party manufacturing alliances, ethical compliance, and pan-India distribution growth."
+    },
+    {
+      "id": "DIR-002",
+      "name": "Yaswant Kumar",
+      "homeSubtitle": "Operations, Distribution & Manufacturing Roadmap",
+      "pageSubtitle": "Yashwal Pharmaceutical Private Limited",
+      "badge": "Director",
+      "roleTag": "Director",
+      "initials": "YK",
+      "photo": "assets/directors/yaswant-kumar.jpg",
+      "showPhoto": true,
+      "bio": "Co-directing operational execution, multi-location business coordination, partner relations, and strategic roadmap expansion toward dedicated future pharmaceutical manufacturing."
+    }
+  ],
+  "news": [
+    {
+      "id": "NEWS-001",
+      "tag": "Upcoming Feed",
+      "tagVariant": "",
+      "title": "New Product Launches",
+      "text": "Updates on newly introduced formulations, therapeutic additions, and packaging upgrades across India."
+    },
+    {
+      "id": "NEWS-002",
+      "tag": "Official Bulletins",
+      "tagVariant": "tag--teal",
+      "title": "Company Announcements",
+      "text": "Corporate milestones, multi-location office expansions, and future manufacturing roadmap announcements."
+    },
+    {
+      "id": "NEWS-003",
+      "tag": "Community",
+      "tagVariant": "",
+      "title": "Healthcare Awareness",
+      "text": "Educational initiatives, preventive wellness guidance, and responsible medicine usage campaigns."
+    },
+    {
+      "id": "NEWS-004",
+      "tag": "Network",
+      "tagVariant": "tag--teal",
+      "title": "Business Updates",
+      "text": "New regional distributor appointments, PCD franchise openings, and trade event participation."
+    }
+  ],
+  "careers": [
+    {
+      "id": "JOB-001",
+      "tag": "Field & Sales",
+      "tagVariant": "",
+      "title": "Medical Representative / Area Manager",
+      "text": "Drive doctor engagement, stockist coverage, and territory expansion across Bihar and pan-India zones.",
+      "roleValue": "Medical Representative / Area Manager"
+    },
+    {
+      "id": "JOB-002",
+      "tag": "Operations & QA",
+      "tagVariant": "tag--teal",
+      "title": "Third-Party & QA Coordinator",
+      "text": "Manage contract manufacturing batch schedules, artwork approvals, COA verification, and regulatory files.",
+      "roleValue": "Third-Party & QA Coordinator"
+    },
+    {
+      "id": "JOB-003",
+      "tag": "PCD & Franchise",
+      "tagVariant": "",
+      "title": "PCD Franchise Manager / Executive",
+      "text": "Expand territory-wise PCD pharma franchise partnerships, onboard licensed stockists & distributors, and support monopoly-zone growth.",
+      "roleValue": "PCD Franchise Manager / Executive"
+    }
+  ]
+}

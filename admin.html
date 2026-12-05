@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | YASHWAL PHARMACEUTICAL PRIVATE LIMITED</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body class="admin-body">
+  <!-- Auth Gate -->
+  <section id="adminAuthOverlay" class="admin-auth-overlay" aria-label="Admin Sign In">
+    <div class="admin-auth-card">
+      <div class="admin-auth-card__brand">
+        <img src="assets/yashwal-wordmark.png" alt="Yashwal Pharmaceutical Pvt. Ltd." />
+        <span class="tag tag--teal">Admin Portal</span>
+      </div>
+      <h1 id="authHeading" style="font-size: 1.45rem; margin-bottom: 6px;">Set Admin Passcode</h1>
+      <p id="authSubtext" style="font-size: 0.9rem; color: var(--grey); margin-bottom: 20px;">
+        Apna 4+ character Admin Passcode banayein (browser mein SHA-256 hash mein safe rahega), ya directly GitHub Token se login karein.
+      </p>
+
+      <form id="adminAuthForm" autocomplete="off">
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="adminPasscodeInput" class="form-label" id="authPasscodeLabel">Create Passcode (min 4 chars) <span>*</span></label>
+          <input type="password" id="adminPasscodeInput" class="form-control" placeholder="Enter passcode or GitHub PAT (github_pat_...)" required />
+        </div>
+
+        <div class="form-group" id="confirmPasscodeGroup" style="margin-bottom: 16px;">
+          <label for="adminPasscodeConfirm" class="form-label">Confirm Passcode <span>*</span></label>
+          <input type="password" id="adminPasscodeConfirm" class="form-control" placeholder="Re-enter passcode" />
+        </div>
+
+        <button type="submit" class="btn btn--primary" style="width: 100%;" id="authSubmitBtn">
+          Unlock Admin Panel
+        </button>
+        <div id="authError" class="form-error" style="margin-top: 10px; font-size: 0.85rem;"></div>
+      </form>
+
+      <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a href="index.html" style="font-size: 0.84rem; font-weight: 600;">← Back to Website</a>
+        <button type="button" id="resetPasscodeBtn" class="chat-chip" style="display: none;">Reset Local Passcode</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unlocked Admin Shell -->
+  <div id="adminShell" class="admin-shell" hidden>
+    <header class="admin-topbar">
+      <div class="container admin-topbar__inner">
+        <div class="admin-topbar__left">
+          <img src="assets/yashwal-wordmark.png" alt="Yashwal" class="admin-topbar__logo" />
+          <div>
+            <h1 class="admin-topbar__title">Yashwal Website Admin</h1>
+            <span id="syncStatusBadge" class="admin-badge">Loaded from Live JSON</span>
+          </div>
+        </div>
+
+        <div class="admin-topbar__actions">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" style="background: rgba(255,255,255,0.1); color: #ffffff; border-color: rgba(255,255,255,0.28);">View Site ↗</a>
+          <button type="button" id="savePreviewBtn" class="btn btn--whatsapp btn--sm">Save Instant Preview</button>
+          <button type="button" id="publishLiveBtn" class="btn btn--primary btn--sm">Publish Live (GitHub)</button>
+          <button type="button" id="lockAdminBtn" class="btn btn--outline btn--sm" style="background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(255,255,255,0.25);">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="admin-nav" aria-label="Admin Sections">
+      <div class="container admin-tabs" role="tablist">
+        <button type="button" class="admin-tab is-active" data-admin-tab="overview" role="tab" aria-selected="true">Dashboard</button>
+        <button type="button" class="admin-tab" data-admin-tab="products" role="tab" aria-selected="false">Products &amp; Brands</button>
+        <button type="button" class="admin-tab" data-admin-tab="content" role="tab" aria-selected="false">Directors, News &amp; Careers</button>
+        <button type="button" class="admin-tab" data-admin-tab="inquiries" role="tab" aria-selected="false">Inquiries &amp; Leads</button>
+        <button type="button" class="admin-tab" data-admin-tab="settings" role="tab" aria-selected="false">Company Info &amp; Publish</button>
+      </div>
+    </nav>
+
+    <main class="admin-main">
+      <div class="container">
+        <!-- TAB 1: Overview -->
+        <section id="tabOverview" class="admin-tabpanel">
+          <div class="admin-stats">
+            <article class="admin-stat-card">
+              <div class="admin-stat-card__num" id="statProducts">0</div>
+              <div class="admin-stat-card__label">Formulations &amp; Brands</div>
+            </article>
+            <article class="admin-stat-card">
+              <div class="admin-stat-card__num" id="statDirectors">0</div>
+              <div class="admin-stat-card__label">Board Directors</div>
+            </article>
+            <article class="admin-stat-card">
+              <div class="admin-stat-card__num" id="statNews">0</div>
+              <div class="admin-stat-card__label">News Bulletins</div>
+            </article>
+            <article class="admin-stat-card">
+              <div class="admin-stat-card__num" id="statCareers">0</div>
+              <div class="admin-stat-card__label">Open Career Roles</div>
+            </article>
+            <article class="admin-stat-card">
+              <div class="admin-stat-card__num" id="statInquiries">0</div>
+              <div class="admin-stat-card__label">Saved B2B Inquiries</div>
+            </article>
+          </div>
+
+          <div class="admin-grid-2">
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h3>Instant Preview vs Live Publish</h3>
+                <span class="tag tag--teal" id="previewStateTag">Live JSON Active</span>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--grey);">
+                <strong>1. Save Instant Preview:</strong> Aapke browser mein changes turant save ho jaate hain taaki aap Home, Products, Directors, News &amp; Careers live test kar sakein.<br /><br />
+                <strong>2. Publish Live (GitHub):</strong> Settings tab mein apna GitHub Fine-Grained Token (repo <code>YASHWAL-WEBSITE</code> par <code>Contents: Read &amp; Write</code>) dalkar click karne par seedhe live website (`www.yashwalpharma.com`) update ho jaati hai.
+              </p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+                <button type="button" id="clearPreviewBtn" class="btn btn--outline btn--sm">Reset Local Preview to Live</button>
+                <button type="button" class="btn btn--primary btn--sm" data-jump-tab="settings">Setup GitHub Live Publish →</button>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h3>Quick Shortcuts</h3>
+              </div>
+              <div style="display: grid; gap: 10px;">
+                <button type="button" class="btn btn--outline btn--sm" style="justify-content: flex-start;" data-jump-tab="products">+ Add / Edit Formulations &amp; Yashortho Product</button>
+                <button type="button" class="btn btn--outline btn--sm" style="justify-content: flex-start;" data-jump-tab="content">Update Directors Photos (Ujjwal / Yaswant), News &amp; Careers</button>
+                <button type="button" class="btn btn--outline btn--sm" style="justify-content: flex-start;" data-jump-tab="inquiries">View B2B Quote Form Leads &amp; Reply on WhatsApp</button>
+                <button type="button" class="btn btn--outline btn--sm" style="justify-content: flex-start;" data-jump-tab="settings">Update Phones, CIN, GSTIN, Address &amp; Social Links</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Products & Brands -->
+        <section id="tabProducts" class="admin-tabpanel" hidden>
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <div>
+                <h2>Products &amp; Formulations Catalogue</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--grey);">Add, edit, upload product photo, or remove medicines in <code>data/formulations.json</code>.</p>
+              </div>
+              <button type="button" id="addNewProductBtn" class="btn btn--primary btn--sm">+ Add New Product</button>
+            </div>
+
+            <div class="catalog-filters" style="margin-bottom: 16px;">
+              <input type="search" id="adminProductSearch" class="form-control" placeholder="Search by code, composition, or brand..." />
+              <select id="adminDosageFilter" class="form-control">
+                <option value="All">All Dosage Forms</option>
+                <option value="Tablets">Tablets</option>
+                <option value="Capsules">Capsules</option>
+                <option value="Liquid Orals">Liquid Orals</option>
+                <option value="Dry Syrups & Sachets">Dry Syrups &amp; Sachets</option>
+                <option value="Injectables">Injectables</option>
+                <option value="Ointments & Topicals">Ointments &amp; Topicals</option>
+                <option value="Nutraceuticals">Nutraceuticals</option>
+              </select>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Code</th>
+                    <th>Composition / Brand</th>
+                    <th>Dosage</th>
+                    <th>Pack / MOQ</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminProductsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Directors, News & Careers -->
+        <section id="tabContent" class="admin-tabpanel" hidden>
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <div>
+                <h2>Board of Directors &amp; Photos</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--grey);">Upload photo ya Blank Portrait Frame toggle karein (`Ujjwal Kumar` / `Yaswant Kumar`).</p>
+              </div>
+              <button type="button" id="addDirectorBtn" class="btn btn--primary btn--sm">+ Add Director</button>
+            </div>
+            <div id="adminDirectorsList" class="admin-grid-2"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <div>
+                <h2>News &amp; Updates</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--grey);">Manage bulletins displayed on <code>news.html</code>.</p>
+              </div>
+              <button type="button" id="addNewsBtn" class="btn btn--primary btn--sm">+ Add News Card</button>
+            </div>
+            <div id="adminNewsList" class="admin-grid-2"></div>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <div>
+                <h2>Career Openings</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--grey);">Manage job openings displayed on <code>careers.html</code> (jaise PCD Franchise Manager).</p>
+              </div>
+              <button type="button" id="addCareerBtn" class="btn btn--primary btn--sm">+ Add Career Role</button>
+            </div>
+            <div id="adminCareersList" class="admin-grid-2"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: Inquiries & Leads -->
+        <section id="tabInquiries" class="admin-tabpanel" hidden>
+          <div class="admin-card">
+            <div class="admin-card__head">
+              <div>
+                <h2>B2B Quote &amp; Career Inquiries Inbox</h2>
+                <p style="margin: 4px 0 0; font-size: 0.86rem; color: var(--grey);">Every submission from the website's Contact / Partner / Career form is logged here in this browser.</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="addSampleLeadBtn" class="btn btn--outline btn--sm">+ Add Test Lead</button>
+                <button type="button" id="exportLeadsCsvBtn" class="btn btn--primary btn--sm">Export CSV</button>
+              </div>
+            </div>
+
+            <div class="catalog-filters" style="margin-bottom: 16px;">
+              <input type="search" id="adminLeadSearch" class="form-control" placeholder="Search name, company, city, or phone..." />
+              <select id="adminLeadStatusFilter" class="form-control">
+                <option value="All">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div id="adminLeadsList" style="display: grid; gap: 12px;"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Company Info & Publish -->
+        <section id="tabSettings" class="admin-tabpanel" hidden>
+          <div class="admin-grid-2">
+            <form id="companySettingsForm" class="admin-card">
+              <div class="admin-card__head">
+                <h3>Company Profile &amp; Contact Details</h3>
+                <button type="submit" class="btn btn--primary btn--sm">Apply Company Changes</button>
+              </div>
+              <div style="display: grid; gap: 12px;">
+                <div class="form-group">
+                  <label class="form-label" for="compTagline">Tagline</label>
+                  <input type="text" id="compTagline" class="form-control" />
+                </div>
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="compCin">CIN Number</label>
+                    <input type="text" id="compCin" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="compGstin">GSTIN</label>
+                    <input type="text" id="compGstin" class="form-control" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="compAddress">Registered Office Address</label>
+                  <input type="text" id="compAddress" class="form-control" />
+                </div>
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="compPhone1">Primary Phone</label>
+                    <input type="text" id="compPhone1" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="compPhone2">Secondary Phone</label>
+                    <input type="text" id="compPhone2" class="form-control" />
+                  </div>
+                </div>
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="compWhatsapp">WhatsApp Number (with 91)</label>
+                    <input type="text" id="compWhatsapp" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="compEmail">Company Email</label>
+                    <input type="email" id="compEmail" class="form-control" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="compInsta">Instagram URL</label>
+                  <input type="url" id="compInsta" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="compFb">Facebook URL</label>
+                  <input type="url" id="compFb" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="compLinkedin">LinkedIn URL</label>
+                  <input type="url" id="compLinkedin" class="form-control" />
+                </div>
+              </div>
+            </form>
+
+            <div class="admin-card">
+              <div class="admin-card__head">
+                <h3>GitHub Live Publish &amp; Security</h3>
+                <span class="tag" id="ghStatusTag">Token Not Set</span>
+              </div>
+              <p style="font-size: 0.88rem; color: var(--grey);">
+                Apne changes ko live <code>https://www.yashwalpharma.com</code> par publish karne ke liye GitHub Fine-Grained Token (repo <strong>rohitstudy70-arch/YASHWAL-WEBSITE</strong> par <em>Contents: Read &amp; Write</em>) paste karein. Token sirf aapke browser mein rehta hai.
+              </p>
+
+              <div style="display: grid; gap: 12px; margin-top: 12px;">
+                <div class="admin-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="ghOwner">GitHub Owner</label>
+                    <input type="text" id="ghOwner" class="form-control" value="rohitstudy70-arch" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="ghRepo">Repository</label>
+                    <input type="text" id="ghRepo" class="form-control" value="YASHWAL-WEBSITE" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ghToken">GitHub Personal Access Token (PAT)</label>
+                  <input type="password" id="ghToken" class="form-control" placeholder="github_pat_..." />
+                </div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600;">
+                  <input type="checkbox" id="ghRememberToken" />
+                  Remember token securely in this browser
+                </label>
+
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="testGhBtn" class="btn btn--outline btn--sm">Test GitHub Connection</button>
+                  <button type="button" id="publishLiveFromSettingsBtn" class="btn btn--primary btn--sm">🚀 Publish Live Now</button>
+                </div>
+
+                <div id="ghLogBox" class="checklist-card__note" style="display: none; font-size: 0.82rem;"></div>
+
+                <hr style="border: none; border-top: 1px solid var(--line); margin: 8px 0;" />
+                <h4 style="margin: 0;">JSON Backup Downloads &amp; Passcode</h4>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="downloadFormulationsBtn" class="btn btn--outline btn--sm">Download formulations.json</button>
+                  <button type="button" id="downloadSiteDataBtn" class="btn btn--outline btn--sm">Download site-data.json</button>
+                  <button type="button" id="changePasscodeBtn" class="btn btn--outline btn--sm">Change Admin Passcode</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Add/Edit Modal -->
+  <div class="modal-backdrop" id="productEditorModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="modal-header">
+        <h3 id="productModalTitle" style="margin: 0;">Add / Edit Formulation</h3>
+        <button type="button" class="modal-close" id="closeProductModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="productEditorForm" style="display: grid; gap: 12px; margin-top: 14px;">
+        <input type="hidden" id="prodEditIndex" value="-1" />
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="prodId">Formulation ID <span>*</span></label>
+            <input type="text" id="prodId" class="form-control" placeholder="e.g., YP-TAB-008" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prodBrandName">Brand Name (Optional)</label>
+            <input type="text" id="prodBrandName" class="form-control" placeholder="e.g., Yashortho Roll On" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prodComposition">Composition / Product Name <span>*</span></label>
+          <input type="text" id="prodComposition" class="form-control" required />
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="prodDosageForm">Dosage Form <span>*</span></label>
+            <select id="prodDosageForm" class="form-control" required>
+              <option value="Tablets">Tablets</option>
+              <option value="Capsules">Capsules</option>
+              <option value="Liquid Orals">Liquid Orals</option>
+              <option value="Dry Syrups & Sachets">Dry Syrups &amp; Sachets</option>
+              <option value="Injectables">Injectables</option>
+              <option value="Ointments & Topicals">Ointments &amp; Topicals</option>
+              <option value="Nutraceuticals">Nutraceuticals</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prodSubType">Dosage Sub-Type <span>*</span></label>
+            <input type="text" id="prodSubType" class="form-control" placeholder="e.g., Film-Coated Tablet" required />
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="prodCategory">Therapeutic Category <span>*</span></label>
+            <input type="text" id="prodCategory" class="form-control" placeholder="e.g., Antibiotic" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prodPackSize">Pack Size <span>*</span></label>
+            <input type="text" id="prodPackSize" class="form-control" placeholder="e.g., 10x10 Alu-Alu" required />
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="prodZone">Facility Zone <span>*</span></label>
+            <input type="text" id="prodZone" class="form-control" placeholder="e.g., Non-Beta-Lactam Zone" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prodMoq">MOQ <span>*</span></label>
+            <input type="text" id="prodMoq" class="form-control" placeholder="e.g., 500 Boxes" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="prodImageFile">Product Photo (Optional — auto-optimizes for web)</label>
+          <input type="file" id="prodImageFile" accept="image/*" class="form-control" />
+          <input type="hidden" id="prodImagePath" />
+          <div id="prodImagePreviewWrap" style="margin-top: 8px; display: none; align-items: center; gap: 10px;">
+            <img id="prodImagePreviewImg" src="" alt="Preview" class="admin-thumb" style="width: 64px; height: 64px;" />
+            <button type="button" id="removeProdImageBtn" class="chat-chip">Remove Photo</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn--outline btn--sm" id="cancelProductModalBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary btn--sm">Save Formulation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/admin.js?v=2"></script>
+</body>
+</html>
