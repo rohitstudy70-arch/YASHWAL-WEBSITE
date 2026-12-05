@@ -452,7 +452,7 @@ function initYashwalChatbot() {
 
     if (q.includes("career") || q.includes("job") || q.includes("vacancy") || q.includes("hiring")) {
       appendBotMessage(
-        `<strong>Careers at Yashwal Pharmaceutical:</strong><br><br>Current focus roles:<br>• Medical Representative / Area Manager<br>• Third-Party &amp; QA Coordinator<br>• Distribution &amp; Logistics Executive<br><br>Aap apna resume <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a> par bhej sakte hain ya Careers section se apply kar sakte hain.`,
+        `<strong>Careers at Yashwal Pharmaceutical:</strong><br><br>Current focus roles:<br>• Medical Representative / Area Manager<br>• Third-Party &amp; QA Coordinator<br>• PCD Franchise Manager / Executive<br><br>Aap apna resume <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a> par bhej sakte hain ya Careers section se apply kar sakte hain.`,
         [],
         { actions: [{ label: "View Careers", href: "#careers" }] }
       );
