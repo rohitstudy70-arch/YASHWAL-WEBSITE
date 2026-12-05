@@ -1,0 +1,792 @@
+/**
+ * YASHWAL PHARMACEUTICAL PVT. LTD.
+ * Interactive B2B Catalog, Navigation, and Quote Form Controller
+ */
+
+const FALLBACK_FORMULATIONS = [
+  {
+    id: "YP-TAB-001",
+    composition: "Cefixime 200 mg + Potassium Clavulanate 125 mg",
+    dosageForm: "Tablets",
+    subType: "Film-Coated Tablet",
+    therapeuticCategory: "Antibiotic",
+    packSize: "10x10 Alu-Alu",
+    zone: "Beta-Lactam Zone",
+    moq: "500 Boxes"
+  },
+  {
+    id: "YP-TAB-002",
+    composition: "Amoxycillin 500 mg + Clavulanic Acid 125 mg",
+    dosageForm: "Tablets",
+    subType: "Film-Coated Tablet",
+    therapeuticCategory: "Antibiotic",
+    packSize: "10x1x10 Alu-Alu",
+    zone: "Beta-Lactam Zone",
+    moq: "500 Boxes"
+  },
+  {
+    id: "YP-TAB-003",
+    composition: "Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg",
+    dosageForm: "Tablets",
+    subType: "Film-Coated Tablet",
+    therapeuticCategory: "Pain & Anti-Inflammatory",
+    packSize: "10x10 Alu-Alu",
+    zone: "Non-Beta-Lactam Zone",
+    moq: "500 Boxes"
+  },
+  {
+    id: "YP-TAB-004",
+    composition: "Metformin HCl 500 mg (SR) + Glimepiride 2 mg",
+    dosageForm: "Tablets",
+    subType: "Sustained Release Bilayer Tablet",
+    therapeuticCategory: "Anti-Diabetic",
+    packSize: "10x10 Blister",
+    zone: "Non-Beta-Lactam Zone",
+    moq: "1,000 Boxes"
+  },
+  {
+    id: "YP-CAP-001",
+    composition: "Pantoprazole 40 mg (EC) + Domperidone 30 mg (SR)",
+    dosageForm: "Capsules",
+    subType: "Hard Gelatin Capsule (Enteric + SR Pellets)",
+    therapeuticCategory: "Gastro & PPI",
+    packSize: "10x10 Alu-Alu",
+    zone: "Non-Beta-Lactam Zone",
+    moq: "500 Boxes"
+  },
+  {
+    id: "YP-CAP-004",
+    composition: "Cholecalciferol (Vitamin D3) 60,000 IU",
+    dosageForm: "Capsules",
+    subType: "Softgel Capsule",
+    therapeuticCategory: "Nutraceuticals & Vitamins",
+    packSize: "10x1x4 Blister",
+    zone: "Softgel Line",
+    moq: "1,000 Boxes"
+  },
+  {
+    id: "YP-LIQ-001",
+    composition: "Ambroxol 15 mg + Terbutaline 1.25 mg + Guaiphenesin 50 mg / 5 ml",
+    dosageForm: "Liquid Orals",
+    subType: "Expectorant Syrup",
+    therapeuticCategory: "Respiratory & Cough Care",
+    packSize: "100 ml PET Bottle with Measuring Cap",
+    zone: "Liquid Oral Section",
+    moq: "2,000 Bottles"
+  },
+  {
+    id: "YP-DRY-001",
+    composition: "Cefpodoxime Proxetil 50 mg / 5 ml",
+    dosageForm: "Dry Syrups & Sachets",
+    subType: "Dry Syrup with Sterile Water",
+    therapeuticCategory: "Pediatric Antibiotic",
+    packSize: "30 ml HDPE Bottle + WFI",
+    zone: "Beta-Lactam Dry Powder Line",
+    moq: "1,500 Bottles"
+  },
+  {
+    id: "YP-INJ-001",
+    composition: "Ceftriaxone 1000 mg + Sulbactam 500 mg",
+    dosageForm: "Injectables",
+    subType: "Dry Powder Injection",
+    therapeuticCategory: "Critical Care Antibiotic",
+    packSize: "1.5 gm Glass Vial + 10 ml WFI + Tray",
+    zone: "Aseptic Sterile Block",
+    moq: "1,000 Vials"
+  },
+  {
+    id: "YP-OINT-001",
+    composition: "Diclofenac Diethylamine 1.16% + Linseed Oil + Methyl Salicylate + Menthol",
+    dosageForm: "Ointments & Topicals",
+    subType: "Topical Pain Gel",
+    therapeuticCategory: "Pain & Orthopedic",
+    packSize: "30 gm Lami Tube with Carton",
+    zone: "Topical Semi-Solid Line",
+    moq: "2,000 Tubes"
+  },
+  {
+    id: "YP-NUT-001",
+    composition: "Whey Protein + DHA + Multivitamins + Essential Amino Acids (Sugar-Free)",
+    dosageForm: "Nutraceuticals",
+    subType: "Protein Powder Jar",
+    therapeuticCategory: "Nutraceuticals & Wellness",
+    packSize: "200 gm / 400 gm Tin Jar",
+    zone: "FSSAI Nutraceutical Block",
+    moq: "500 Jars"
+  }
+];
+
+const state = {
+  formulations: [],
+  activeDosage: "All",
+  searchQuery: "",
+  therapeuticCategory: "All"
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  initYear();
+  initNavbar();
+  initScrollReveal();
+  initCatalog();
+  initSpecModal();
+  initChecklistCopy();
+  initPartnerAndCareerCTAs();
+  initQuoteForm();
+});
+
+function initYear() {
+  const yearEl = document.getElementById("currentYear");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+}
+
+/* ==========================================================================
+   Navigation, Scroll Spy & Mobile Menu
+   ========================================================================== */
+function initNavbar() {
+  const navbar = document.getElementById("navbar");
+  const navToggle = document.getElementById("navToggle");
+  const mobileNav = document.getElementById("mobileNav");
+  const desktopLinks = Array.from(document.querySelectorAll("#navLinks a"));
+  const sections = desktopLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function closeMobileNav() {
+    if (!mobileNav || !navToggle) return;
+    mobileNav.classList.remove("is-open");
+    mobileNav.setAttribute("aria-hidden", "true");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+
+  const dropdowns = Array.from(document.querySelectorAll(".nav-dropdown"));
+
+  function closeDropdowns(except = null) {
+    dropdowns.forEach((dd) => {
+      if (dd === except) return;
+      dd.classList.remove("is-open");
+      dd.querySelector(".nav-dropdown__trigger")?.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  dropdowns.forEach((dd) => {
+    const trigger = dd.querySelector(".nav-dropdown__trigger");
+    trigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains("is-open");
+      closeDropdowns(willOpen ? dd : null);
+      dd.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", String(willOpen));
+    });
+    dd.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeDropdowns());
+    });
+  });
+
+  document.addEventListener("click", () => closeDropdowns());
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener("click", () => {
+      const isOpen = mobileNav.classList.toggle("is-open");
+      mobileNav.setAttribute("aria-hidden", String(!isOpen));
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      if (typeof window.gsapToggleMobileNav === "function") {
+        window.gsapToggleMobileNav(mobileNav, isOpen);
+      }
+    });
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileNav);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMobileNav();
+        closeDropdowns();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 900) {
+        closeMobileNav();
+      }
+    });
+  }
+
+  function updateOnScroll() {
+    if (navbar) {
+      navbar.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+
+    if (typeof window.ScrollTrigger === "undefined") {
+      const scrollProgress = document.getElementById("scrollProgress");
+      if (scrollProgress) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = maxScroll > 0 ? Math.min(100, (window.scrollY / maxScroll) * 100) : 0;
+        scrollProgress.style.width = `${pct.toFixed(1)}%`;
+      }
+    }
+
+    const scrollPosition = window.scrollY + 130;
+    let activeId = "#home";
+    for (const section of sections) {
+      if (section.offsetTop <= scrollPosition) {
+        activeId = `#${section.id}`;
+      }
+    }
+
+    desktopLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === activeId);
+    });
+
+    dropdowns.forEach((dd) => {
+      const hasActiveChild = Array.from(dd.querySelectorAll("a")).some(
+        (a) => a.getAttribute("href") === activeId
+      );
+      dd.querySelector(".nav-dropdown__trigger")?.classList.toggle("is-active", hasActiveChild);
+    });
+  }
+
+  window.addEventListener("scroll", updateOnScroll, { passive: true });
+  updateOnScroll();
+}
+
+/* ==========================================================================
+   IntersectionObserver Scroll Reveal
+   ========================================================================== */
+function initScrollReveal() {
+  if (typeof window.gsap !== "undefined") {
+    return;
+  }
+  const elements = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+  );
+
+  elements.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   Modular Formulation Catalog (loads data/formulations.json)
+   ========================================================================== */
+async function initCatalog() {
+  try {
+    const response = await fetch("data/formulations.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const payload = await response.json();
+    state.formulations = Array.isArray(payload.formulations)
+      ? payload.formulations
+      : FALLBACK_FORMULATIONS;
+  } catch {
+    // Graceful fallback when opened directly via file:// without a local HTTP server
+    state.formulations = FALLBACK_FORMULATIONS;
+  }
+
+  populateTherapeuticOptions(state.formulations);
+  bindCatalogControls();
+  renderCatalog();
+}
+
+function populateTherapeuticOptions(items) {
+  const select = document.getElementById("therapeuticFilter");
+  if (!select) return;
+
+  const categories = Array.from(
+    new Set(items.map((item) => item.therapeuticCategory).filter(Boolean))
+  ).sort();
+
+  categories.forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    select.appendChild(option);
+  });
+}
+
+function bindCatalogControls() {
+  const tabButtons = document.querySelectorAll("#dosageTabs .tab-btn");
+  const searchInput = document.getElementById("catalogSearch");
+  const therapeuticSelect = document.getElementById("therapeuticFilter");
+  const resetBtn = document.getElementById("resetCatalogBtn");
+  const emptyResetBtn = document.getElementById("emptyResetBtn");
+  const capabilityButtons = document.querySelectorAll("[data-filter-dosage]");
+  const footerLinks = document.querySelectorAll("[data-footer-dosage]");
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setDosageFilter(btn.dataset.dosage || "All");
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (event) => {
+      state.searchQuery = event.target.value.trim().toLowerCase();
+      renderCatalog();
+    });
+  }
+
+  if (therapeuticSelect) {
+    therapeuticSelect.addEventListener("change", (event) => {
+      state.therapeuticCategory = event.target.value;
+      renderCatalog();
+    });
+  }
+
+  const resetAll = () => {
+    state.activeDosage = "All";
+    state.searchQuery = "";
+    state.therapeuticCategory = "All";
+    if (searchInput) searchInput.value = "";
+    if (therapeuticSelect) therapeuticSelect.value = "All";
+    syncTabButtons("All");
+    renderCatalog();
+  };
+
+  if (resetBtn) resetBtn.addEventListener("click", resetAll);
+  if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAll);
+
+  capabilityButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetDosage = btn.dataset.filterDosage || "All";
+      setDosageFilter(targetDosage);
+      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  footerLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const targetDosage = link.dataset.footerDosage || "All";
+      setDosageFilter(targetDosage);
+    });
+  });
+}
+
+function setDosageFilter(dosage) {
+  state.activeDosage = dosage;
+  syncTabButtons(dosage);
+  renderCatalog();
+}
+
+function syncTabButtons(activeDosage) {
+  document.querySelectorAll("#dosageTabs .tab-btn").forEach((btn) => {
+    const isMatch = btn.dataset.dosage === activeDosage;
+    btn.classList.toggle("is-active", isMatch);
+    btn.setAttribute("aria-selected", String(isMatch));
+  });
+}
+
+function renderCatalog() {
+  const grid = document.getElementById("productsGrid");
+  const countEl = document.getElementById("catalogCount");
+  const emptyState = document.getElementById("catalogEmptyState");
+  if (!grid || !countEl || !emptyState) return;
+
+  const filtered = state.formulations.filter((item) => {
+    const matchesDosage =
+      state.activeDosage === "All" || item.dosageForm === state.activeDosage;
+    const matchesTherapeutic =
+      state.therapeuticCategory === "All" ||
+      item.therapeuticCategory === state.therapeuticCategory;
+    const haystack = `${item.composition} ${item.dosageForm} ${item.subType} ${item.therapeuticCategory} ${item.packSize}`.toLowerCase();
+    const matchesSearch =
+      !state.searchQuery || haystack.includes(state.searchQuery);
+
+    return matchesDosage && matchesTherapeutic && matchesSearch;
+  });
+
+  countEl.textContent = `Showing ${filtered.length} of ${state.formulations.length} sample formulations`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    emptyState.hidden = false;
+    return;
+  }
+
+  emptyState.hidden = true;
+  grid.innerHTML = "";
+
+  const fragment = document.createDocumentFragment();
+  filtered.forEach((item) => {
+    fragment.appendChild(createProductCard(item));
+  });
+  grid.appendChild(fragment);
+
+  const renderedCards = grid.querySelectorAll(".product-card");
+  if (typeof window.initTiltOnElements === "function") {
+    window.initTiltOnElements(renderedCards);
+  }
+  if (typeof window.gsapAnimateProducts === "function") {
+    window.gsapAnimateProducts(renderedCards);
+  }
+}
+
+function createProductCard(item) {
+  const card = document.createElement("article");
+  card.className = "product-card tilt-3d";
+
+  const top = document.createElement("div");
+  top.className = "product-card__top";
+
+  const dosageTag = document.createElement("span");
+  dosageTag.className = "tag";
+  dosageTag.textContent = item.dosageForm;
+
+  const idLabel = document.createElement("span");
+  idLabel.className = "product-card__id";
+  idLabel.textContent = item.id;
+
+  top.append(dosageTag, idLabel);
+
+  const title = document.createElement("h3");
+  title.className = "product-card__title";
+  title.textContent = item.composition;
+
+  const specs = document.createElement("dl");
+  specs.className = "product-card__specs";
+
+  const rows = [
+    ["Dosage Type", item.subType],
+    ["Therapeutic Segment", item.therapeuticCategory],
+    ["Standard Pack", item.packSize],
+    ["Facility Zone", item.zone]
+  ];
+
+  rows.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    row.className = "product-card__spec-row";
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = value;
+    row.append(dt, dd);
+    specs.appendChild(row);
+  });
+
+  const body = document.createElement("div");
+  body.append(top, title, specs);
+
+  const footer = document.createElement("div");
+  footer.className = "product-card__footer";
+
+  const moq = document.createElement("span");
+  moq.className = "product-card__moq";
+  moq.textContent = `MOQ: ${item.moq}`;
+
+  const actions = document.createElement("div");
+  actions.className = "product-card__actions";
+
+  const specsBtn = document.createElement("button");
+  specsBtn.type = "button";
+  specsBtn.className = "btn btn--outline btn--sm";
+  specsBtn.textContent = "Specs";
+  specsBtn.addEventListener("click", () => openSpecModal(item));
+
+  const inquireBtn = document.createElement("button");
+  inquireBtn.type = "button";
+  inquireBtn.className = "btn btn--primary btn--sm";
+  inquireBtn.textContent = "Inquire for Batch";
+  inquireBtn.addEventListener("click", () => prefillBatchInquiry(item));
+
+  actions.append(specsBtn, inquireBtn);
+  footer.append(moq, actions);
+  card.append(body, footer);
+  return card;
+}
+
+function prefillBatchInquiry(item) {
+  const dosageSelect = document.getElementById("dosageRequired");
+  const compositionField = document.getElementById("targetComposition");
+  const contactSection = document.getElementById("contact");
+
+  if (dosageSelect) {
+    const matchingOption = Array.from(dosageSelect.options).find(
+      (opt) => opt.value === item.dosageForm
+    );
+    if (matchingOption) {
+      dosageSelect.value = item.dosageForm;
+    }
+  }
+
+  if (compositionField) {
+    compositionField.value = `Batch Quote Request for [${item.id}] ${item.composition} (${item.subType}, Pack: ${item.packSize}, MOQ: ${item.moq}). Please share B2B rate & lead time.`;
+  }
+
+  if (contactSection) {
+    contactSection.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => {
+      document.getElementById("fullName")?.focus({ preventScroll: true });
+    }, 450);
+  }
+}
+
+/* ==========================================================================
+   Formulation Quick-Inspect Modal & KYC Copy Helper
+   ========================================================================== */
+let activeModalItem = null;
+
+function initSpecModal() {
+  const modal = document.getElementById("specModal");
+  const closeBtn = document.getElementById("specModalClose");
+  const dismissBtn = document.getElementById("specModalDismiss");
+  const quoteBtn = document.getElementById("specModalQuoteBtn");
+  if (!modal) return;
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    const finalize = () => {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+      activeModalItem = null;
+    };
+    if (typeof window.gsapCloseModal === "function") {
+      window.gsapCloseModal(modal, finalize);
+    } else {
+      finalize();
+    }
+  };
+
+  closeBtn?.addEventListener("click", closeModal);
+  dismissBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  quoteBtn?.addEventListener("click", () => {
+    const selected = activeModalItem;
+    closeModal();
+    if (selected) prefillBatchInquiry(selected);
+  });
+}
+
+function openSpecModal(item) {
+  const modal = document.getElementById("specModal");
+  const dosageEl = document.getElementById("specModalDosage");
+  const titleEl = document.getElementById("specModalTitle");
+  const bodyEl = document.getElementById("specModalBody");
+  if (!modal || !dosageEl || !titleEl || !bodyEl) return;
+
+  activeModalItem = item;
+  dosageEl.textContent = `${item.dosageForm} • ${item.id}`;
+  titleEl.textContent = item.composition;
+  bodyEl.innerHTML = "";
+
+  const rows = [
+    ["Formulation Code", item.id],
+    ["Dosage Sub-Type", item.subType],
+    ["Therapeutic Segment", item.therapeuticCategory],
+    ["Standard Packaging", item.packSize],
+    ["Production Zone", item.zone],
+    ["Minimum Order Quantity", item.moq],
+    ["Quality Release", "COA + WHO-GMP Aligned Batch QC"]
+  ];
+
+  rows.forEach(([label, val]) => {
+    const row = document.createElement("div");
+    row.className = "modal-specs__row";
+    const dt = document.createElement("dt");
+    dt.textContent = label;
+    const dd = document.createElement("dd");
+    dd.textContent = val;
+    row.append(dt, dd);
+    bodyEl.appendChild(row);
+  });
+
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden", "false");
+  if (typeof window.gsapOpenModal === "function") {
+    window.gsapOpenModal(modal);
+  }
+  document.getElementById("specModalClose")?.focus();
+}
+
+function initChecklistCopy() {
+  const btn = document.getElementById("copyChecklistBtn");
+  if (!btn) return;
+
+  btn.addEventListener("click", async () => {
+    const checklistText = [
+      "YASHWAL PHARMACEUTICAL PVT. LTD. - Third-Party Onboarding KYC Checklist:",
+      "1. Valid Wholesale / Marketing Drug License (Form 20B & 21B) or FSSAI for Nutraceuticals",
+      "2. Active GST Registration Certificate",
+      "3. Company PAN & Authorized Signatory KYC",
+      "4. Brand Name, Non-Resemblance Undertaking & Manufacturing Agreement"
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(checklistText);
+      btn.textContent = "Checklist Copied ✓";
+      setTimeout(() => {
+        btn.textContent = "Copy Partner KYC Checklist";
+      }, 2200);
+    } catch {
+      btn.textContent = "Copy Unavailable — Please Select Manually";
+    }
+  });
+}
+
+function initPartnerAndCareerCTAs() {
+  const partnerBtn = document.getElementById("partnerCtaBtn");
+  const careerBtns = document.querySelectorAll(".career-apply-btn");
+  const dosageSelect = document.getElementById("dosageRequired");
+  const batchSelect = document.getElementById("batchQuantity");
+  const messageField = document.getElementById("targetComposition");
+  const contactSection = document.getElementById("contact");
+
+  const jumpToForm = (categoryValue, batchValue, prefillMessage) => {
+    if (dosageSelect) dosageSelect.value = categoryValue;
+    if (batchSelect && batchValue) batchSelect.value = batchValue;
+    if (messageField) messageField.value = prefillMessage;
+    contactSection?.scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => document.getElementById("fullName")?.focus({ preventScroll: true }), 450);
+  };
+
+  partnerBtn?.addEventListener("click", () => {
+    jumpToForm(
+      "PCD / Distributorship Partnership",
+      "District / Regional Distributorship",
+      "Interested in becoming a Business Partner / Distributor / PCD Associate with Yashwal Pharmaceutical Private Limited. Please share product list and terms."
+    );
+  });
+
+  careerBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const role = btn.dataset.role || "Pharmaceutical Role";
+      jumpToForm(
+        "Career / Job Application",
+        "Career / General Inquiry",
+        `Job Application for: ${role}. Experience / Current City: `
+      );
+    });
+  });
+}
+
+/* ==========================================================================
+   B2B Manufacturing Quote Form Validation
+   ========================================================================== */
+function initQuoteForm() {
+  const form = document.getElementById("quoteForm");
+  const statusBox = document.getElementById("formStatus");
+  if (!form || !statusBox) return;
+
+  const validators = {
+    fullName: (val) => (val.trim().length >= 2 ? "" : "Please enter your full name."),
+    companyName: (val) => (val.trim().length >= 2 ? "" : "Please enter your company or firm name."),
+    phone: (val) => {
+      const digits = val.replace(/\D/g, "");
+      return digits.length >= 10 ? "" : "Please enter a valid 10+ digit phone or WhatsApp number.";
+    },
+    email: (val) =>
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim())
+        ? ""
+        : "Please enter a valid business email address.",
+    cityState: (val) => (val.trim().length >= 2 ? "" : "Please enter your city and state."),
+    dosageRequired: (val) => (val ? "" : "Please select a dosage form."),
+    targetComposition: (val) =>
+      val.trim().length >= 8
+        ? ""
+        : "Please specify your target composition or batch inquiry details."
+  };
+
+  Object.keys(validators).forEach((fieldName) => {
+    const input = document.getElementById(fieldName);
+    if (!input) return;
+    input.addEventListener("blur", () => validateField(fieldName, validators[fieldName]));
+    input.addEventListener("input", () => {
+      if (input.classList.contains("is-invalid")) {
+        validateField(fieldName, validators[fieldName]);
+      }
+    });
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    statusBox.className = "form-status";
+    statusBox.textContent = "";
+
+    let hasError = false;
+    Object.entries(validators).forEach(([fieldName, fn]) => {
+      if (!validateField(fieldName, fn)) {
+        hasError = true;
+      }
+    });
+
+    if (hasError) {
+      statusBox.className = "form-status is-error";
+      statusBox.textContent = "Please review the highlighted fields before submitting your manufacturing inquiry.";
+      return;
+    }
+
+    const formData = new FormData(form);
+    const fullName = String(formData.get("fullName") || "").trim();
+    const company = String(formData.get("companyName") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const cityState = String(formData.get("cityState") || "").trim();
+    const dosage = String(formData.get("dosageRequired") || "").trim();
+    const batchQuantity = String(formData.get("batchQuantity") || "").trim();
+    const targetComp = String(formData.get("targetComposition") || "").trim();
+
+    const quoteSummary = [
+      "B2B Third-Party Manufacturing Quote Request - YASHWAL PHARMACEUTICAL PVT. LTD.",
+      `Contact: ${fullName} (${company})`,
+      `Phone: ${phone} | Email: ${email}`,
+      `Location: ${cityState}`,
+      `Dosage Form: ${dosage}`,
+      `Estimated Batch Qty: ${batchQuantity}`,
+      `Composition / Notes: ${targetComp}`
+    ].join("\n");
+
+    const waUrl = `https://wa.me/917493074985?text=${encodeURIComponent(quoteSummary)}`;
+
+    statusBox.className = "form-status is-success";
+    statusBox.innerHTML = `<strong>Quote Request Ready for ${escapeHtml(company)}</strong><br />Your inquiry for <strong>${escapeHtml(dosage)}</strong> is validated. Send it directly to our B2B Desk via WhatsApp or copy the summary below.<div class="form-status__actions"><a class="btn btn--accent btn--sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send via WhatsApp (+91 7493074985)</a><button type="button" class="btn btn--outline btn--sm" id="copyQuoteSummaryBtn">Copy Quote Summary</button></div>`;
+
+    document.getElementById("copyQuoteSummaryBtn")?.addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText(quoteSummary);
+        btn.textContent = "Copied ✓";
+      } catch {
+        btn.textContent = "Copy Failed";
+      }
+    });
+
+    form.reset();
+  });
+}
+
+function validateField(fieldName, validatorFn) {
+  const input = document.getElementById(fieldName);
+  const errorEl = document.getElementById(`${fieldName}Error`);
+  if (!input || !errorEl) return true;
+
+  const message = validatorFn(input.value);
+  errorEl.textContent = message;
+  input.classList.toggle("is-invalid", Boolean(message));
+  return !message;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}

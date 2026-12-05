@@ -1,0 +1,247 @@
+{
+  "company": "YASHWAL PHARMACEUTICAL PVT. LTD.",
+  "lastUpdated": "2026-12-05",
+  "note": "Sample third-party manufacturing formulation catalog. Edit or add entries below; all changes reflect automatically on the website.",
+  "formulations": [
+    {
+      "id": "YP-TAB-001",
+      "composition": "Cefixime 200 mg + Potassium Clavulanate 125 mg",
+      "dosageForm": "Tablets",
+      "subType": "Film-Coated Tablet",
+      "therapeuticCategory": "Antibiotic",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-TAB-002",
+      "composition": "Amoxycillin 500 mg + Clavulanic Acid 125 mg",
+      "dosageForm": "Tablets",
+      "subType": "Film-Coated Tablet",
+      "therapeuticCategory": "Antibiotic",
+      "packSize": "10x1x10 Alu-Alu",
+      "zone": "Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-TAB-003",
+      "composition": "Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg",
+      "dosageForm": "Tablets",
+      "subType": "Film-Coated Tablet",
+      "therapeuticCategory": "Pain & Anti-Inflammatory",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-TAB-004",
+      "composition": "Metformin HCl 500 mg (SR) + Glimepiride 2 mg",
+      "dosageForm": "Tablets",
+      "subType": "Sustained Release Bilayer Tablet",
+      "therapeuticCategory": "Anti-Diabetic",
+      "packSize": "10x10 Blister",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "1,000 Boxes"
+    },
+    {
+      "id": "YP-TAB-005",
+      "composition": "Telmisartan 40 mg + Amlodipine 5 mg",
+      "dosageForm": "Tablets",
+      "subType": "Uncoated Tablet",
+      "therapeuticCategory": "Cardiac & Antihypertensive",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "1,000 Boxes"
+    },
+    {
+      "id": "YP-TAB-006",
+      "composition": "Montelukast Sodium 10 mg + Levocetirizine 5 mg",
+      "dosageForm": "Tablets",
+      "subType": "Film-Coated Tablet",
+      "therapeuticCategory": "Respiratory & Anti-Allergic",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-TAB-007",
+      "composition": "Calcium Citrate Malate 1000 mg + Vitamin D3 400 IU + Chewable Excipients",
+      "dosageForm": "Tablets",
+      "subType": "Chewable Tablet",
+      "therapeuticCategory": "Orthopedic & Bone Care",
+      "packSize": "10x10 Blister",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-CAP-001",
+      "composition": "Pantoprazole 40 mg (EC) + Domperidone 30 mg (SR)",
+      "dosageForm": "Capsules",
+      "subType": "Hard Gelatin Capsule (Enteric + SR Pellets)",
+      "therapeuticCategory": "Gastro & PPI",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-CAP-002",
+      "composition": "Rabeprazole 20 mg + Levosulpiride 75 mg (SR)",
+      "dosageForm": "Capsules",
+      "subType": "Hard Gelatin Capsule",
+      "therapeuticCategory": "Gastro & PPI",
+      "packSize": "10x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-CAP-003",
+      "composition": "Itraconazole 200 mg (Multi-Particulate Pellets)",
+      "dosageForm": "Capsules",
+      "subType": "Hard Gelatin Capsule",
+      "therapeuticCategory": "Anti-Fungal",
+      "packSize": "10x1x10 Alu-Alu",
+      "zone": "Non-Beta-Lactam Zone",
+      "moq": "500 Boxes"
+    },
+    {
+      "id": "YP-CAP-004",
+      "composition": "Cholecalciferol (Vitamin D3) 60,000 IU",
+      "dosageForm": "Capsules",
+      "subType": "Softgel Capsule",
+      "therapeuticCategory": "Nutraceuticals & Vitamins",
+      "packSize": "10x1x4 Blister",
+      "zone": "Softgel Line",
+      "moq": "1,000 Boxes"
+    },
+    {
+      "id": "YP-CAP-005",
+      "composition": "Omega-3 Fatty Acids + Ginseng + Multivitamins + Minerals",
+      "dosageForm": "Capsules",
+      "subType": "Softgel Capsule",
+      "therapeuticCategory": "Nutraceuticals & Vitamins",
+      "packSize": "10x10 Blister",
+      "zone": "Softgel Line",
+      "moq": "1,000 Boxes"
+    },
+    {
+      "id": "YP-LIQ-001",
+      "composition": "Ambroxol 15 mg + Terbutaline 1.25 mg + Guaiphenesin 50 mg / 5 ml",
+      "dosageForm": "Liquid Orals",
+      "subType": "Expectorant Syrup",
+      "therapeuticCategory": "Respiratory & Cough Care",
+      "packSize": "100 ml PET Bottle with Measuring Cap",
+      "zone": "Liquid Oral Section",
+      "moq": "2,000 Bottles"
+    },
+    {
+      "id": "YP-LIQ-002",
+      "composition": "Magaldrate 400 mg + Simethicone 20 mg + Oxetacaine 10 mg / 5 ml",
+      "dosageForm": "Liquid Orals",
+      "subType": "Oral Suspension",
+      "therapeuticCategory": "Gastro & Antacid",
+      "packSize": "170 ml Bottle with Outer Mono-Carton",
+      "zone": "Liquid Oral Section",
+      "moq": "2,000 Bottles"
+    },
+    {
+      "id": "YP-LIQ-003",
+      "composition": "Paracetamol 100 mg + Phenylephrine 2.5 mg + CPM 1 mg / ml",
+      "dosageForm": "Liquid Orals",
+      "subType": "Pediatric Oral Drops",
+      "therapeuticCategory": "Pediatric Care",
+      "packSize": "15 ml Dropper Bottle with Carton",
+      "zone": "Liquid Oral Section",
+      "moq": "2,000 Bottles"
+    },
+    {
+      "id": "YP-LIQ-004",
+      "composition": "Ferric Ammonium Citrate + Folic Acid + Cyanocobalamin",
+      "dosageForm": "Liquid Orals",
+      "subType": "Hematinic Syrup",
+      "therapeuticCategory": "Nutraceuticals & Iron Care",
+      "packSize": "200 ml Amber PET Bottle",
+      "zone": "Liquid Oral Section",
+      "moq": "2,000 Bottles"
+    },
+    {
+      "id": "YP-DRY-001",
+      "composition": "Cefpodoxime Proxetil 50 mg / 5 ml",
+      "dosageForm": "Dry Syrups & Sachets",
+      "subType": "Dry Syrup with Sterile Water",
+      "therapeuticCategory": "Pediatric Antibiotic",
+      "packSize": "30 ml HDPE Bottle + WFI",
+      "zone": "Beta-Lactam Dry Powder Line",
+      "moq": "1,500 Bottles"
+    },
+    {
+      "id": "YP-DRY-002",
+      "composition": "Amoxycillin 200 mg + Clavulanic Acid 28.5 mg / 5 ml",
+      "dosageForm": "Dry Syrups & Sachets",
+      "subType": "Dry Syrup with Sterile Water",
+      "therapeuticCategory": "Pediatric Antibiotic",
+      "packSize": "30 ml Bottle + WFI + Carton",
+      "zone": "Beta-Lactam Dry Powder Line",
+      "moq": "1,500 Bottles"
+    },
+    {
+      "id": "YP-DRY-003",
+      "composition": "Prebiotic & Probiotic Blend (1.5 Billion CFU) + Zinc",
+      "dosageForm": "Dry Syrups & Sachets",
+      "subType": "Oral Sachet",
+      "therapeuticCategory": "Gastro & Pediatric",
+      "packSize": "20x1 gm Foil Sachet Box",
+      "zone": "Sachet Packaging Line",
+      "moq": "1,000 Boxes"
+    },
+    {
+      "id": "YP-INJ-001",
+      "composition": "Ceftriaxone 1000 mg + Sulbactam 500 mg",
+      "dosageForm": "Injectables",
+      "subType": "Dry Powder Injection",
+      "therapeuticCategory": "Critical Care Antibiotic",
+      "packSize": "1.5 gm Glass Vial + 10 ml WFI + Tray",
+      "zone": "Aseptic Sterile Block",
+      "moq": "1,000 Vials"
+    },
+    {
+      "id": "YP-INJ-002",
+      "composition": "Pantoprazole Sodium 40 mg Lyophilized",
+      "dosageForm": "Injectables",
+      "subType": "IV Lyophilized Injection",
+      "therapeuticCategory": "Gastro Critical Care",
+      "packSize": "40 mg Vial + 10 ml NS",
+      "zone": "Aseptic Sterile Block",
+      "moq": "1,000 Vials"
+    },
+    {
+      "id": "YP-OINT-001",
+      "composition": "Diclofenac Diethylamine 1.16% + Linseed Oil + Methyl Salicylate + Menthol",
+      "dosageForm": "Ointments & Topicals",
+      "subType": "Topical Pain Gel",
+      "therapeuticCategory": "Pain & Orthopedic",
+      "packSize": "30 gm Lami Tube with Carton",
+      "zone": "Topical Semi-Solid Line",
+      "moq": "2,000 Tubes"
+    },
+    {
+      "id": "YP-OINT-002",
+      "composition": "Luliconazole 1% w/w",
+      "dosageForm": "Ointments & Topicals",
+      "subType": "Dermatological Cream",
+      "therapeuticCategory": "Dermatology & Anti-Fungal",
+      "packSize": "30 gm Lami Tube with Carton",
+      "zone": "Topical Semi-Solid Line",
+      "moq": "2,000 Tubes"
+    },
+    {
+      "id": "YP-NUT-001",
+      "composition": "Whey Protein + DHA + Multivitamins + Essential Amino Acids (Sugar-Free)",
+      "dosageForm": "Nutraceuticals",
+      "subType": "Protein Powder Jar",
+      "therapeuticCategory": "Nutraceuticals & Wellness",
+      "packSize": "200 gm / 400 gm Tin Jar",
+      "zone": "FSSAI Nutraceutical Block",
+      "moq": "500 Jars"
+    }
+  ]
+}
