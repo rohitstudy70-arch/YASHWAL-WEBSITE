@@ -161,9 +161,13 @@ function initNavbar() {
   const navToggle = document.getElementById("navToggle");
   const mobileNav = document.getElementById("mobileNav");
   const desktopLinks = Array.from(document.querySelectorAll("#navLinks a"));
-  const sections = desktopLinks
+  const hashLinks = desktopLinks.filter((link) => (link.getAttribute("href") || "").startsWith("#"));
+  const sections = hashLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  const currentFile = currentPath.includes(".") ? currentPath : `${currentPath}.html`;
+  const isHomePage = currentFile === "index.html" || currentFile === "";
 
   function closeMobileNav() {
     if (!mobileNav || !navToggle) return;
@@ -240,6 +244,22 @@ function initNavbar() {
       }
     }
 
+    if (!isHomePage) {
+      desktopLinks.forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const hrefFile = href.replace(/^\//, "");
+        const match = hrefFile === currentFile || (hrefFile.replace(".html", "") === currentFile.replace(".html", ""));
+        link.classList.toggle("is-active", match);
+      });
+      dropdowns.forEach((dd) => {
+        const hasActiveChild = Array.from(dd.querySelectorAll("a")).some((a) =>
+          a.classList.contains("is-active")
+        );
+        dd.querySelector(".nav-dropdown__trigger")?.classList.toggle("is-active", hasActiveChild);
+      });
+      return;
+    }
+
     const scrollPosition = window.scrollY + 130;
     let activeId = "#home";
     for (const section of sections) {
@@ -249,7 +269,11 @@ function initNavbar() {
     }
 
     desktopLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === activeId);
+      const href = link.getAttribute("href") || "";
+      const isMatch = hashLinks.length
+        ? href === activeId
+        : href === "index.html" || href === "#home";
+      link.classList.toggle("is-active", isMatch);
     });
 
     dropdowns.forEach((dd) => {
@@ -312,6 +336,20 @@ async function initCatalog() {
 
   populateTherapeuticOptions(state.formulations);
   bindCatalogControls();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialDosage = urlParams.get("dosage");
+  const initialQuery = urlParams.get("q");
+  if (initialDosage) {
+    state.activeDosage = initialDosage;
+    syncTabButtons(initialDosage);
+  }
+  if (initialQuery) {
+    state.searchQuery = initialQuery.trim().toLowerCase();
+    const searchInput = document.getElementById("catalogSearch");
+    if (searchInput) searchInput.value = initialQuery;
+  }
+
   renderCatalog();
 }
 
@@ -376,8 +414,13 @@ function bindCatalogControls() {
   capabilityButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetDosage = btn.dataset.filterDosage || "All";
-      setDosageFilter(targetDosage);
-      document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+      const productsEl = document.getElementById("products");
+      if (productsEl) {
+        setDosageFilter(targetDosage);
+        productsEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.location.href = `products.html?dosage=${encodeURIComponent(targetDosage)}`;
+      }
     });
   });
 
@@ -535,6 +578,12 @@ function prefillBatchInquiry(item) {
   const dosageSelect = document.getElementById("dosageRequired");
   const compositionField = document.getElementById("targetComposition");
   const contactSection = document.getElementById("contact");
+  const msg = `Batch Quote Request for [${item.id}] ${item.composition} (${item.subType}, Pack: ${item.packSize}, MOQ: ${item.moq}). Please share B2B rate & lead time.`;
+
+  if (!contactSection) {
+    window.location.href = `contact.html?dosage=${encodeURIComponent(item.dosageForm)}&composition=${encodeURIComponent(msg)}`;
+    return;
+  }
 
   if (dosageSelect) {
     const matchingOption = Array.from(dosageSelect.options).find(
@@ -546,15 +595,13 @@ function prefillBatchInquiry(item) {
   }
 
   if (compositionField) {
-    compositionField.value = `Batch Quote Request for [${item.id}] ${item.composition} (${item.subType}, Pack: ${item.packSize}, MOQ: ${item.moq}). Please share B2B rate & lead time.`;
+    compositionField.value = msg;
   }
 
-  if (contactSection) {
-    contactSection.scrollIntoView({ behavior: "smooth" });
-    setTimeout(() => {
-      document.getElementById("fullName")?.focus({ preventScroll: true });
-    }, 450);
-  }
+  contactSection.scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => {
+    document.getElementById("fullName")?.focus({ preventScroll: true });
+  }, 450);
 }
 
 /* ==========================================================================
@@ -692,6 +739,10 @@ function initPartnerAndCareerCTAs() {
   };
 
   partnerBtn?.addEventListener("click", () => {
+    if (!contactSection) {
+      window.location.href = "contact.html?intent=partner";
+      return;
+    }
     jumpToForm(
       "PCD / Distributorship Partnership",
       "District / Regional Distributorship",
@@ -702,6 +753,10 @@ function initPartnerAndCareerCTAs() {
   careerBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const role = btn.dataset.role || "Pharmaceutical Role";
+      if (!contactSection) {
+        window.location.href = `contact.html?intent=career&role=${encodeURIComponent(role)}`;
+        return;
+      }
       jumpToForm(
         "Career / Job Application",
         "Career / General Inquiry",
@@ -709,6 +764,32 @@ function initPartnerAndCareerCTAs() {
       );
     });
   });
+
+  if (contactSection) {
+    const params = new URLSearchParams(window.location.search);
+    const intent = params.get("intent");
+    const paramDosage = params.get("dosage");
+    const paramComp = params.get("composition");
+    if (intent === "partner") {
+      if (dosageSelect) dosageSelect.value = "PCD / Distributorship Partnership";
+      if (batchSelect) batchSelect.value = "District / Regional Distributorship";
+      if (messageField) {
+        messageField.value =
+          "Interested in becoming a Business Partner / Distributor / PCD Associate with Yashwal Pharmaceutical Private Limited. Please share product list and terms.";
+      }
+    } else if (intent === "career") {
+      const role = params.get("role") || "Pharmaceutical Role";
+      if (dosageSelect) dosageSelect.value = "Career / Job Application";
+      if (batchSelect) batchSelect.value = "Career / General Inquiry";
+      if (messageField) messageField.value = `Job Application for: ${role}. Experience / Current City: `;
+    } else if (paramDosage || paramComp) {
+      if (dosageSelect && paramDosage) {
+        const matchOpt = Array.from(dosageSelect.options).find((o) => o.value === paramDosage);
+        if (matchOpt) dosageSelect.value = paramDosage;
+      }
+      if (messageField && paramComp) messageField.value = paramComp;
+    }
+  }
 }
 
 /* ==========================================================================

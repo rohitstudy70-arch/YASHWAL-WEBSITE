@@ -163,7 +163,24 @@ function initYashwalChatbot() {
       options.actions.forEach((act) => {
         if (act.href) {
           const a = document.createElement("a");
-          a.href = act.href;
+          const pageMap = {
+            "#products": "products.html",
+            "#directors": "directors.html",
+            "#contact": "contact.html",
+            "#certifications": "certifications.html",
+            "#opportunities": "opportunities.html",
+            "#about": "about.html",
+            "#careers": "careers.html",
+            "#news": "news.html",
+            "#brands": "brands.html",
+            "#services": "services.html",
+            "#manufacturing": "manufacturing.html"
+          };
+          const resolvedHref =
+            !act.external && act.href.startsWith("#") && !document.querySelector(act.href) && pageMap[act.href]
+              ? pageMap[act.href]
+              : act.href;
+          a.href = resolvedHref;
           a.className = `chat-action-btn ${act.variant || ""}`;
           if (act.external) {
             a.target = "_blank";

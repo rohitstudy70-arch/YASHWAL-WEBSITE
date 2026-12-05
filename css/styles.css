@@ -1700,6 +1700,143 @@ button, input, select, textarea {
   box-shadow: var(--shadow-md);
 }
 
+.director-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 310px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: #000d33;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.director-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.director-card:hover .director-photo {
+  transform: scale(1.03);
+}
+
+.director-photo-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 13, 51, 0.85);
+  border: 1px solid rgba(255, 162, 46, 0.45);
+  color: #ffa22e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+/* ==========================================================================
+   Subpage Hero Banner & Cross-Page Navigation Strip
+   ========================================================================== */
+.page-hero {
+  position: relative;
+  padding: 46px 0 42px;
+  background: var(--grad-navy);
+  color: #ffffff;
+  overflow: hidden;
+  border-bottom: 3px solid var(--o);
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(248, 94, 0, 0.24), transparent 52%);
+  pointer-events: none;
+}
+
+.page-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.page-breadcrumb a {
+  color: #ffa22e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.page-hero__title {
+  margin: 10px 0 12px;
+  font-family: var(--disp);
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.16;
+  color: #ffffff;
+}
+
+.page-hero__subtitle {
+  max-width: 760px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.page-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.page-next-cta {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--grad);
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.page-next-cta h3 {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 1.25rem;
+}
+
+.page-next-cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.92rem;
+}
+
 /* ==========================================================================
    Contact & B2B Quote Form
    ========================================================================== */
