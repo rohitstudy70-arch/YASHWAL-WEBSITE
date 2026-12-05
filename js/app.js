@@ -756,9 +756,10 @@ function initQuoteForm() {
     ].join("\n");
 
     const waUrl = `https://wa.me/917493074985?text=${encodeURIComponent(quoteSummary)}`;
+    const mailUrl = `mailto:Info.yashwalpharma@zohomail.in?subject=${encodeURIComponent(`B2B Inquiry - ${company} (${dosage})`)}&body=${encodeURIComponent(quoteSummary)}`;
 
     statusBox.className = "form-status is-success";
-    statusBox.innerHTML = `<strong>Quote Request Ready for ${escapeHtml(company)}</strong><br />Your inquiry for <strong>${escapeHtml(dosage)}</strong> is validated. Send it directly to our B2B Desk via WhatsApp or copy the summary below.<div class="form-status__actions"><a class="btn btn--accent btn--sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send via WhatsApp (+91 7493074985)</a><button type="button" class="btn btn--outline btn--sm" id="copyQuoteSummaryBtn">Copy Quote Summary</button></div>`;
+    statusBox.innerHTML = `<strong>Quote Request Ready for ${escapeHtml(company)}</strong><br />Your inquiry for <strong>${escapeHtml(dosage)}</strong> is validated. Send it directly via WhatsApp, Email, or copy the summary below.<div class="form-status__actions"><a class="btn btn--whatsapp btn--sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send via WhatsApp (+91 7493074985)</a><a class="btn btn--accent btn--sm" href="${mailUrl}">Send via Email</a><button type="button" class="btn btn--outline btn--sm" id="copyQuoteSummaryBtn">Copy Quote Summary</button></div>`;
 
     document.getElementById("copyQuoteSummaryBtn")?.addEventListener("click", async (e) => {
       const btn = e.currentTarget;

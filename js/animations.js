@@ -109,6 +109,7 @@ function initScrollSectionsGSAP(gsap) {
   // Staggered Card Grids (supports multiple sections sharing grid classes)
   const gridConfigs = [
     { parent: ".infra-grid", items: ".card", stagger: 0.09 },
+    { parent: ".directors-grid", items: ".director-card", stagger: 0.1 },
     { parent: ".capabilities-grid", items: ".card", stagger: 0.08 },
     { parent: ".cert-badges", items: ".cert-badge", stagger: 0.08 },
     { parent: ".pillars-grid", items: ".card", stagger: 0.09 }
@@ -171,15 +172,14 @@ function initScrollSectionsGSAP(gsap) {
   // Two-Column Executive Panels (Responsive X on desktop, Y on mobile)
   const mm = gsap.matchMedia();
   mm.add("(min-width: 1041px)", () => {
-    animatePair(".director-card", -24);
-    animatePair(".about-summary", 24);
+    animatePair("#about .about-summary", -24);
     animatePair(".checklist-card", 24);
     animatePair(".contact-info", -24);
     animatePair(".quote-form", 24);
   });
 
   mm.add("(max-width: 1040px)", () => {
-    [".director-card", ".about-summary", ".checklist-card", ".contact-info", ".quote-form"].forEach((sel) => {
+    ["#about .about-summary", ".checklist-card", ".contact-info", ".quote-form"].forEach((sel) => {
       gsap.utils.toArray(sel).forEach((el) => {
         gsap.from(el, {
           y: 24,
@@ -210,8 +210,8 @@ function initScrollSectionsGSAP(gsap) {
     });
   }
 
-  // Packaging Banner & Catalog Controls
-  [".catalog-controls", ".packaging-banner"].forEach((sel) => {
+  // Packaging Banner, Governance Strip & Catalog Controls
+  [".catalog-controls", ".packaging-banner", "#directors .about-summary"].forEach((sel) => {
     gsap.utils.toArray(sel).forEach((el) => {
       gsap.from(el, {
         y: 24,

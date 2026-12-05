@@ -1602,6 +1602,13 @@ button, input, select, textarea {
 /* ==========================================================================
    Director Card
    ========================================================================== */
+.directors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
 .director-card__header {
   display: flex;
   align-items: center;
@@ -2175,6 +2182,7 @@ button, input, select, textarea {
     padding: 36px 0 44px;
   }
   .infra-grid,
+  .directors-grid,
   .capabilities-grid,
   .products-grid,
   .process-grid,
