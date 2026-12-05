@@ -1439,10 +1439,86 @@
     </a>
   </div>
 
+  <!-- Yashwal AI Assistant Chatbot -->
+  <button
+    type="button"
+    id="chatbotLauncher"
+    class="chatbot-launcher"
+    aria-expanded="false"
+    aria-controls="chatbotPanel"
+    aria-label="Open Yashwal Assistant Chatbot"
+  >
+    <span class="chatbot-launcher__icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        <path d="M8 10h.01"></path>
+        <path d="M12 10h.01"></path>
+        <path d="M16 10h.01"></path>
+      </svg>
+    </span>
+    <span class="chatbot-launcher__label">
+      <strong>Yashwal Assistant</strong>
+      <small>Ask products, PCD &amp; quotes</small>
+    </span>
+  </button>
+
+  <section
+    id="chatbotPanel"
+    class="chatbot-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="chatbotTitle"
+    aria-hidden="true"
+    hidden
+  >
+    <header class="chatbot-header">
+      <div class="chatbot-header__info">
+        <span class="chatbot-header__badge" aria-hidden="true">YP</span>
+        <div>
+          <h2 id="chatbotTitle" class="chatbot-header__title">Yashwal Assistant</h2>
+          <p class="chatbot-header__status"><span class="chatbot-status-dot" aria-hidden="true"></span>Online · English &amp; Hinglish</p>
+        </div>
+      </div>
+      <button type="button" id="chatbotCloseBtn" class="chatbot-close" aria-label="Close Yashwal Assistant">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div id="chatbotMessages" class="chatbot-messages" aria-live="polite"></div>
+
+    <div class="chatbot-quickbar" aria-label="Suggested Questions">
+      <button type="button" class="chatbot-quick-btn" data-chat-prompt="Yashortho pain relief oil details">Yashortho Roll On</button>
+      <button type="button" class="chatbot-quick-btn" data-chat-prompt="Third-party manufacturing MOQ & process">3rd-Party MOQ</button>
+      <button type="button" class="chatbot-quick-btn" data-chat-prompt="Documents required for partnership">KYC Docs</button>
+      <button type="button" class="chatbot-quick-btn" data-chat-prompt="Contact details and directors">Contact &amp; Directors</button>
+    </div>
+
+    <form id="chatbotForm" class="chatbot-form" autocomplete="off">
+      <label for="chatbotInput" class="sr-only">Ask Yashwal Assistant</label>
+      <input
+        id="chatbotInput"
+        type="text"
+        class="chatbot-input"
+        placeholder="Ask about Yashortho, products, MOQ, PCD..."
+        maxlength="300"
+      />
+      <button type="submit" class="chatbot-send" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </section>
+
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/app.js"></script>
   <script src="js/scene3d.js"></script>
+  <script src="js/chatbot.js"></script>
 </body>
 </html>
