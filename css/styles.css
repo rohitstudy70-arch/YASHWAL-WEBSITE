@@ -2391,6 +2391,10 @@ button, input, select, textarea {
   box-shadow: 0 0 0 3px rgba(255, 162, 46, 0.32);
 }
 
+.floating-assistant-icon {
+  display: none;
+}
+
 /* ---------- YASHWAL ASSISTANT CHATBOT ---------- */
 .sr-only {
   position: absolute;
@@ -3013,20 +3017,54 @@ button, input, select, textarea {
     bottom: 12px;
     gap: 8px;
   }
-  .floating-whatsapp-pill,
-  .floating-b2b-pill {
-    padding: 9px 12px;
-    font-size: 0.78rem;
-  }
 }
 
 @media (max-width: 600px) {
+  .floating-dock {
+    right: 14px;
+    bottom: 14px;
+    gap: 10px;
+  }
+  .floating-dock-label,
+  .floating-b2b-pill__dot {
+    display: none;
+  }
+  .floating-whatsapp-pill,
+  .floating-b2b-pill {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+    gap: 0;
+  }
+  .floating-whatsapp-pill svg {
+    width: 24px;
+    height: 24px;
+  }
+  .floating-assistant-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+  }
+  .floating-b2b-pill::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid #000d33;
+  }
   .chatbot-panel {
     left: 12px;
     right: 12px;
-    bottom: 68px;
+    bottom: 76px;
     width: auto;
-    height: min(460px, calc(100vh - 90px));
+    height: min(460px, calc(100vh - 96px));
     border-radius: 18px;
   }
 }
