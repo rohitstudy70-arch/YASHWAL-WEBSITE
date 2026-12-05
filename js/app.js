@@ -5,6 +5,18 @@
 
 const FALLBACK_FORMULATIONS = [
   {
+    id: "YP-BRAND-001",
+    brandName: "Yashortho Pain Relief Oil (Roll On)",
+    composition: "Yashortho Pain Relief Oil (Roll On) — Natural Remedy for Muscular Pain",
+    dosageForm: "Ointments & Topicals",
+    subType: "Topical Roll-On Pain Relief Oil",
+    therapeuticCategory: "Pain & Orthopedic",
+    packSize: "60 ml Roll-On with Outer Carton",
+    zone: "Topical & Ayurvedic Oil Line",
+    moq: "Ready Stock / B2B Batch",
+    image: "assets/products/yashortho-roll-on.jpg"
+  },
+  {
     id: "YP-TAB-001",
     composition: "Cefixime 200 mg + Potassium Clavulanate 125 mg",
     dosageForm: "Tablets",
@@ -479,6 +491,16 @@ function createProductCard(item) {
   });
 
   const body = document.createElement("div");
+  if (item.image) {
+    const media = document.createElement("div");
+    media.className = "product-card__media";
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.brandName || item.composition;
+    img.loading = "lazy";
+    media.appendChild(img);
+    body.appendChild(media);
+  }
   body.append(top, title, specs);
 
   const footer = document.createElement("div");
@@ -588,6 +610,16 @@ function openSpecModal(item) {
   dosageEl.textContent = `${item.dosageForm} • ${item.id}`;
   titleEl.textContent = item.composition;
   bodyEl.innerHTML = "";
+
+  if (item.image) {
+    const mediaWrap = document.createElement("div");
+    mediaWrap.className = "modal-media";
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.brandName || item.composition;
+    mediaWrap.appendChild(img);
+    bodyEl.appendChild(mediaWrap);
+  }
 
   const rows = [
     ["Formulation Code", item.id],

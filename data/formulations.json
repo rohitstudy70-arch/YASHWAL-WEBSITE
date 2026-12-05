@@ -4,6 +4,18 @@
   "note": "Sample third-party manufacturing formulation catalog. Edit or add entries below; all changes reflect automatically on the website.",
   "formulations": [
     {
+      "id": "YP-BRAND-001",
+      "brandName": "Yashortho Pain Relief Oil (Roll On)",
+      "composition": "Yashortho Pain Relief Oil (Roll On) — Natural Remedy for Muscular Pain",
+      "dosageForm": "Ointments & Topicals",
+      "subType": "Topical Roll-On Pain Relief Oil",
+      "therapeuticCategory": "Pain & Orthopedic",
+      "packSize": "60 ml Roll-On with Outer Carton",
+      "zone": "Topical & Ayurvedic Oil Line",
+      "moq": "Ready Stock / B2B Batch",
+      "image": "assets/products/yashortho-roll-on.jpg"
+    },
+    {
       "id": "YP-TAB-001",
       "composition": "Cefixime 200 mg + Potassium Clavulanate 125 mg",
       "dosageForm": "Tablets",
