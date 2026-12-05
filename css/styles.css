@@ -588,20 +588,10 @@ button, input, select, textarea {
 
 .mobile-nav__list {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   padding: 0;
   display: grid;
   gap: 6px;
-}
-
-.mobile-nav__grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-@media (max-width: 440px) {
-  .mobile-nav__grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .mobile-nav__list a {
@@ -615,10 +605,61 @@ button, input, select, textarea {
   border: 1px solid transparent;
 }
 
-.mobile-nav__list a:hover {
+.mobile-nav__list a:hover,
+.mobile-nav__list a.is-active {
   background: var(--wash);
   border-color: var(--line);
   color: var(--o-deep);
+}
+
+.mobile-nav-group {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--wash);
+  overflow: hidden;
+}
+
+.mobile-nav-group__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border: none;
+  background: transparent;
+  font-family: var(--disp);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.mobile-nav-group__trigger svg {
+  transition: transform 0.2s ease;
+}
+
+.mobile-nav-group.is-open .mobile-nav-group__trigger svg {
+  transform: rotate(180deg);
+}
+
+.mobile-nav-group__list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+  gap: 4px;
+}
+
+.mobile-nav-group.is-open .mobile-nav-group__list {
+  display: grid;
+}
+
+.mobile-nav-group__list a {
+  padding: 8px 10px;
+  font-size: 0.87rem;
+  background: #ffffff;
+  border-color: rgba(248, 94, 0, 0.12);
 }
 
 /* ==========================================================================
@@ -2852,8 +2893,32 @@ button, input, select, textarea {
   .container {
     padding: 0 16px;
   }
+  .section {
+    padding: 38px 0;
+  }
+  .section__header {
+    margin-bottom: 24px;
+  }
+  .hero {
+    padding: 26px 0 32px;
+  }
+  .hero__title {
+    font-size: clamp(1.65rem, 6.8vw, 2.25rem);
+    line-height: 1.15;
+  }
+  .hero__subtitle {
+    font-size: 0.94rem;
+    margin-bottom: 20px;
+  }
+  .hero-3d-viewport {
+    height: 195px;
+  }
+  .director-photo-wrap {
+    max-width: 220px;
+    margin-bottom: 14px;
+  }
   .brand__wordmark {
-    height: 38px;
+    height: 36px;
   }
   .hero__ctas {
     flex-direction: column;

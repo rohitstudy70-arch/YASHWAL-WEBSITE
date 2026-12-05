@@ -216,6 +216,34 @@ function initNavbar() {
       link.addEventListener("click", closeMobileNav);
     });
 
+    const mobileGroups = Array.from(mobileNav.querySelectorAll(".mobile-nav-group"));
+    mobileGroups.forEach((group) => {
+      const trigger = group.querySelector(".mobile-nav-group__trigger");
+      trigger?.addEventListener("click", () => {
+        const willOpen = !group.classList.contains("is-open");
+        mobileGroups.forEach((g) => {
+          g.classList.remove("is-open");
+          g.querySelector(".mobile-nav-group__trigger")?.setAttribute("aria-expanded", "false");
+        });
+        group.classList.toggle("is-open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+    });
+
+    // Highlight active link inside mobile menu and open its parent group if applicable
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      const hrefFile = (link.getAttribute("href") || "").replace(/^\//, "");
+      const isMatch = hrefFile === currentFile || hrefFile.replace(".html", "") === currentFile.replace(".html", "");
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        const parentGroup = link.closest(".mobile-nav-group");
+        if (parentGroup) {
+          parentGroup.classList.add("is-open");
+          parentGroup.querySelector(".mobile-nav-group__trigger")?.setAttribute("aria-expanded", "true");
+        }
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         closeMobileNav();

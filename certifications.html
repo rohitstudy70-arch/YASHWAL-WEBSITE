@@ -164,21 +164,49 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (All 12 Sections) -->
+    <!-- Mobile Navigation Drawer (Grouped Like Desktop Menu) -->
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <ul class="mobile-nav__list mobile-nav__grid">
-        <li><a href="index.html">1. Home</a></li>
-        <li><a href="about.html">2. About Us</a></li>
-        <li><a href="products.html">3. Our Products</a></li>
-        <li><a href="brands.html">4. Our Brands</a></li>
-        <li><a href="services.html">5. Our Services</a></li>
-        <li><a href="manufacturing.html">6. Manufacturing</a></li>
-        <li><a href="opportunities.html">7. Business Opportunities</a></li>
-        <li><a href="directors.html">8. Our Directors</a></li>
-        <li><a href="certifications.html">9. Certifications</a></li>
-        <li><a href="careers.html">10. Careers</a></li>
-        <li><a href="news.html">11. News &amp; Updates</a></li>
-        <li><a href="contact.html">12. Contact Us</a></li>
+      <ul class="mobile-nav__list">
+        <li><a href="index.html">Home</a></li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Company</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="about.html">About Us &amp; Vision</a></li>
+            <li><a href="directors.html">Our Directors</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News &amp; Updates</a></li>
+          </ul>
+        </li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Portfolio</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="products.html">Our Products</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+          </ul>
+        </li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Operations</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="manufacturing.html">Third-Party Manufacturing</a></li>
+          </ul>
+        </li>
+
+        <li><a href="opportunities.html">Opportunities</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
       </ul>
       <a href="opportunities.html" class="btn btn--primary" style="width: 100%;">Become Our Business Partner</a>
     </div>

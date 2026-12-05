@@ -165,21 +165,49 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (All 12 Sections) -->
+    <!-- Mobile Navigation Drawer (Grouped Like Desktop Menu) -->
     <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-      <ul class="mobile-nav__list mobile-nav__grid">
-        <li><a href="index.html">1. Home</a></li>
-        <li><a href="about.html">2. About Us</a></li>
-        <li><a href="products.html">3. Our Products</a></li>
-        <li><a href="brands.html">4. Our Brands</a></li>
-        <li><a href="services.html">5. Our Services</a></li>
-        <li><a href="manufacturing.html">6. Manufacturing</a></li>
-        <li><a href="opportunities.html">7. Business Opportunities</a></li>
-        <li><a href="directors.html">8. Our Directors</a></li>
-        <li><a href="certifications.html">9. Certifications</a></li>
-        <li><a href="careers.html">10. Careers</a></li>
-        <li><a href="news.html">11. News &amp; Updates</a></li>
-        <li><a href="contact.html">12. Contact Us</a></li>
+      <ul class="mobile-nav__list">
+        <li><a href="index.html">Home</a></li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Company</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="about.html">About Us &amp; Vision</a></li>
+            <li><a href="directors.html">Our Directors</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News &amp; Updates</a></li>
+          </ul>
+        </li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Portfolio</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="products.html">Our Products</a></li>
+            <li><a href="brands.html">Our Brands</a></li>
+          </ul>
+        </li>
+
+        <li class="mobile-nav-group">
+          <button type="button" class="mobile-nav-group__trigger" aria-expanded="false">
+            <span>Operations</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <ul class="mobile-nav-group__list">
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="manufacturing.html">Third-Party Manufacturing</a></li>
+          </ul>
+        </li>
+
+        <li><a href="opportunities.html">Opportunities</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
       </ul>
       <a href="opportunities.html" class="btn btn--primary" style="width: 100%;">Become Our Business Partner</a>
     </div>
@@ -391,58 +419,7 @@
       </div>
     </section>
 
-    <!-- Core Healthcare Pillars -->
-    <section class="section section--surface">
-      <div class="container">
-        <div class="section__header section__header--center">
-          <span class="eyebrow">Explore Yashwal Pharmaceutical</span>
-          <h2 class="section__title">Everything You Need in One Trusted Ecosystem</h2>
-          <p class="section__subtitle">
-            Select any department below or use the navigation menu to explore full details, catalogues, and onboarding guides.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <article class="card cap-card tilt-3d">
-            <div>
-              <span class="tag" style="margin-bottom: 10px;">25+ Formulations</span>
-              <h3 class="card__title">Product Catalogue</h3>
-              <p class="card__text">Tablets, Capsules, Syrups, Dry Syrups, Injectables, Topicals, and FSSAI Nutraceuticals.</p>
-            </div>
-            <a href="products.html" class="cap-card__link">Browse All Products →</a>
-          </article>
-
-          <article class="card cap-card tilt-3d">
-            <div>
-              <span class="tag tag--teal" style="margin-bottom: 10px;">Contract Pharma</span>
-              <h3 class="card__title">Third-Party Manufacturing</h3>
-              <p class="card__text">WHO-GMP aligned manufacturing, custom Alu-Alu/Blister packaging, and transparent MOQs.</p>
-            </div>
-            <a href="manufacturing.html" class="cap-card__link">Explore Manufacturing →</a>
-          </article>
-
-          <article class="card cap-card tilt-3d">
-            <div>
-              <span class="tag" style="margin-bottom: 10px;">Pan-India Growth</span>
-              <h3 class="card__title">PCD &amp; Distributorship</h3>
-              <p class="card__text">Territory-wise franchise support, dependable dispatch, and attractive distributor margins.</p>
-            </div>
-            <a href="opportunities.html" class="cap-card__link">Partner Opportunities →</a>
-          </article>
-
-          <article class="card cap-card tilt-3d">
-            <div>
-              <span class="tag tag--teal" style="margin-bottom: 10px;">MCA &amp; WHO-GMP</span>
-              <h3 class="card__title">Credentials &amp; KYC</h3>
-              <p class="card__text">CIN: U46497BR2025PTC080559, Drug License Form 20B/21B, GST, and batch COA compliance.</p>
-            </div>
-            <a href="certifications.html" class="cap-card__link">View Certifications →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Board of Directors Highlight (With Portrait Frames) -->
+<!-- Board of Directors Highlight (With Portrait Frames) -->
     <section class="section">
       <div class="container">
         <div class="section__header section__header--center">
@@ -504,7 +481,7 @@
     </section>
 
     <!-- Bottom Partner & Quick Contact Banner -->
-    <section class="section section--surface" style="padding-top: 24px;">
+    <section class="section" style="padding-top: 24px;">
       <div class="container">
         <div class="packaging-banner fdots" style="margin-top: 0;">
           <div>
