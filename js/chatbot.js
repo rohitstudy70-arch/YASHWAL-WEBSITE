@@ -462,11 +462,11 @@ function initYashwalChatbot() {
       return;
     }
 
-    if (q.includes("career") || q.includes("job") || q.includes("vacancy") || q.includes("hiring")) {
+    if (q.includes("career") || q.includes("job") || q.includes("vacancy") || q.includes("hiring") || q.includes("resume") || q.includes("cv")) {
       appendBotMessage(
-        `<strong>Careers at Yashwal Pharmaceutical:</strong><br><br>Current focus roles:<br>• Medical Representative / Area Manager<br>• Third-Party &amp; QA Coordinator<br>• PCD Franchise Manager / Executive<br><br>Aap apna resume <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a> par bhej sakte hain ya Careers section se apply kar sakte hain.`,
+        `<strong>Careers at Yashwal Pharmaceutical:</strong><br><br>Current focus roles:<br>• Medical Representative / Area Manager<br>• Third-Party &amp; QA Coordinator<br>• PCD Franchise Manager / Executive<br><br>Aap seedhe <strong>Careers</strong> page par apna <strong>Resume / CV upload</strong> kar sakte hain ya <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a> par bhej sakte hain.`,
         [],
-        { actions: [{ label: "View Careers", href: "#careers" }] }
+        { actions: [{ label: "Upload Resume & Apply", href: "#careers" }] }
       );
       return;
     }

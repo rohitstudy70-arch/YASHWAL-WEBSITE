@@ -145,6 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initChecklistCopy();
   initPartnerAndCareerCTAs();
   initQuoteForm();
+  initResumeUploadForm();
 });
 
 function initYear() {
@@ -810,6 +811,10 @@ function initPartnerAndCareerCTAs() {
   careerBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const role = btn.dataset.role || "Pharmaceutical Role";
+      if (document.getElementById("resumeForm")) {
+        selectRoleForResumeUpload(role);
+        return;
+      }
       if (!contactSection) {
         window.location.href = `contact.html?intent=career&role=${encodeURIComponent(role)}`;
         return;
@@ -1107,11 +1112,252 @@ function renderDynamicCareers(careers) {
   grid.querySelectorAll(".career-apply-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const role = btn.dataset.role || "Pharmaceutical Role";
+      if (document.getElementById("resumeForm")) {
+        selectRoleForResumeUpload(role);
+        return;
+      }
       window.location.href = `contact.html?intent=career&role=${encodeURIComponent(role)}`;
     });
   });
 
+  // Sync dynamic job roles into the Resume Upload role dropdown on careers.html
+  const roleSelect = document.getElementById("resumeRole");
+  if (roleSelect && careers.length) {
+    const prevVal = roleSelect.value;
+    roleSelect.innerHTML = "";
+    careers.forEach((job) => {
+      const val = job.roleValue || job.title;
+      const opt = document.createElement("option");
+      opt.value = val;
+      opt.textContent = val;
+      roleSelect.appendChild(opt);
+    });
+    const otherOpt = document.createElement("option");
+    otherOpt.value = "General / Other Pharma Role";
+    otherOpt.textContent = "General / Other Pharma Role";
+    roleSelect.appendChild(otherOpt);
+    if (Array.from(roleSelect.options).some((o) => o.value === prevVal)) {
+      roleSelect.value = prevVal;
+    }
+  }
+
   if (typeof window.initTiltOnElements === "function") {
     window.initTiltOnElements(grid.querySelectorAll(".card"));
   }
+}
+
+/* ==========================================================================
+   Careers Resume Upload Section (careers.html#resume-upload)
+   ========================================================================== */
+function selectRoleForResumeUpload(role) {
+  const roleSelect = document.getElementById("resumeRole");
+  const section = document.getElementById("resume-upload");
+  if (roleSelect) {
+    let match = Array.from(roleSelect.options).find((opt) => opt.value === role);
+    if (!match) {
+      const opt = document.createElement("option");
+      opt.value = role;
+      opt.textContent = role;
+      roleSelect.appendChild(opt);
+    }
+    roleSelect.value = role;
+  }
+  section?.scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => document.getElementById("resumeFullName")?.focus({ preventScroll: true }), 450);
+}
+
+function initResumeUploadForm() {
+  const form = document.getElementById("resumeForm");
+  const fileInput = document.getElementById("resumeFile");
+  const dropzone = document.getElementById("resumeDropzone");
+  const fileBadge = document.getElementById("resumeFileBadge");
+  const fileNameEl = document.getElementById("resumeFileName");
+  const fileSizeEl = document.getElementById("resumeFileSize");
+  const clearFileBtn = document.getElementById("clearResumeBtn");
+  const fileErrorEl = document.getElementById("resumeFileError");
+  const statusBox = document.getElementById("resumeFormStatus");
+  if (!form || !fileInput || !dropzone) return;
+
+  let selectedResume = null;
+  const MAX_BYTES = 3 * 1024 * 1024;
+  const ALLOWED_EXTS = [".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png", ".webp"];
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function clearSelectedResume() {
+    selectedResume = null;
+    fileInput.value = "";
+    if (fileBadge) fileBadge.hidden = true;
+    dropzone.style.display = "flex";
+  }
+
+  function handleChosenFile(file) {
+    if (!file) return;
+    if (fileErrorEl) fileErrorEl.textContent = "";
+    const lowerName = file.name.toLowerCase();
+    const validExt = ALLOWED_EXTS.some((ext) => lowerName.endsWith(ext));
+    if (!validExt) {
+      if (fileErrorEl) fileErrorEl.textContent = "Please upload a PDF, DOC, DOCX, JPG, or PNG file.";
+      clearSelectedResume();
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      if (fileErrorEl) fileErrorEl.textContent = "File size must be 3 MB or less.";
+      clearSelectedResume();
+      return;
+    }
+
+    selectedResume = {
+      name: file.name,
+      size: file.size,
+      sizeLabel: formatBytes(file.size),
+      type: file.type || "application/octet-stream",
+      dataUrl: ""
+    };
+
+    if (fileNameEl) fileNameEl.textContent = file.name;
+    if (fileSizeEl) fileSizeEl.textContent = selectedResume.sizeLabel;
+    if (fileBadge) fileBadge.hidden = false;
+    dropzone.style.display = "none";
+
+    // Store DataURL in Admin Leads Inbox for files <= 1.5 MB so HR/Admin can download directly
+    if (file.size <= 1.5 * 1024 * 1024) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (selectedResume && typeof reader.result === "string") {
+          selectedResume.dataUrl = reader.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  fileInput.addEventListener("change", () => {
+    handleChosenFile(fileInput.files?.[0]);
+  });
+
+  dropzone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    dropzone.classList.add("is-dragover");
+  });
+  dropzone.addEventListener("dragleave", () => {
+    dropzone.classList.remove("is-dragover");
+  });
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("is-dragover");
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleChosenFile(file);
+  });
+
+  clearFileBtn?.addEventListener("click", clearSelectedResume);
+
+  const validators = {
+    resumeFullName: (v) => (v.trim().length >= 2 ? "" : "Please enter your full name."),
+    resumePhone: (v) => (v.replace(/\D/g, "").length >= 10 ? "" : "Please enter a valid 10+ digit phone or WhatsApp number."),
+    resumeEmail: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Please enter a valid email address."),
+    resumeCity: (v) => (v.trim().length >= 2 ? "" : "Please enter your city or preferred territory."),
+    resumeRole: (v) => (v ? "" : "Please select a role.")
+  };
+
+  Object.keys(validators).forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("blur", () => validateField(id, validators[id]));
+    el.addEventListener("input", () => {
+      if (el.classList.contains("is-invalid")) validateField(id, validators[id]);
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (statusBox) {
+      statusBox.className = "form-status";
+      statusBox.textContent = "";
+    }
+
+    let hasError = false;
+    Object.entries(validators).forEach(([id, fn]) => {
+      if (!validateField(id, fn)) hasError = true;
+    });
+
+    if (!selectedResume) {
+      if (fileErrorEl) fileErrorEl.textContent = "Please upload your Resume / CV file before submitting.";
+      hasError = true;
+    }
+
+    if (hasError) {
+      if (statusBox) {
+        statusBox.className = "form-status is-error";
+        statusBox.textContent = "Please complete all required candidate fields and attach your Resume.";
+      }
+      return;
+    }
+
+    const fullName = document.getElementById("resumeFullName").value.trim();
+    const phone = document.getElementById("resumePhone").value.trim();
+    const email = document.getElementById("resumeEmail").value.trim();
+    const city = document.getElementById("resumeCity").value.trim();
+    const role = document.getElementById("resumeRole").value.trim();
+    const exp = document.getElementById("resumeExperience").value.trim();
+    const notes = (document.getElementById("resumeNotes")?.value || "").trim();
+
+    const summary = [
+      "Career Application & Resume - YASHWAL PHARMACEUTICAL PVT. LTD.",
+      `Candidate: ${fullName}`,
+      `Phone: ${phone} | Email: ${email}`,
+      `City / Territory: ${city}`,
+      `Role Applied: ${role}`,
+      `Experience: ${exp}`,
+      `Resume File: ${selectedResume.name} (${selectedResume.sizeLabel})`,
+      ...(notes ? [`Notes: ${notes}`] : [])
+    ].join("\n");
+
+    try {
+      const existingLeads = JSON.parse(localStorage.getItem("yashwal_inquiries") || "[]");
+      existingLeads.unshift({
+        id: `RESUME-${Date.now()}`,
+        createdAt: new Date().toISOString(),
+        fullName,
+        companyName: `Candidate (${exp})`,
+        phone,
+        email,
+        cityState: city,
+        dosageRequired: `Career: ${role}`,
+        batchQuantity: exp,
+        targetComposition: notes || `Applied for ${role} with uploaded resume ${selectedResume.name}.`,
+        resumeName: selectedResume.name,
+        resumeSize: selectedResume.sizeLabel,
+        resumeDataUrl: selectedResume.dataUrl || "",
+        status: "New"
+      });
+      localStorage.setItem("yashwal_inquiries", JSON.stringify(existingLeads.slice(0, 150)));
+    } catch {
+      // ignore storage quota errors
+    }
+
+    const waUrl = `https://wa.me/917493074985?text=${encodeURIComponent(summary)}`;
+    const mailUrl = `mailto:Info.yashwalpharma@zohomail.in?subject=${encodeURIComponent(`Resume Application: ${role} - ${fullName}`)}&body=${encodeURIComponent(`${summary}\n\n(Please attach your resume file "${selectedResume.name}" to this email before sending.)`)}`;
+
+    if (statusBox) {
+      statusBox.className = "form-status is-success";
+      statusBox.innerHTML = `<strong>Resume Saved for ${escapeHtml(fullName)}!</strong><br />Application for <strong>${escapeHtml(role)}</strong> (${escapeHtml(selectedResume.name)}) is logged cleanly. Forward directly to our HR Desk via Email (attach the file) or WhatsApp.<div class="form-status__actions"><a class="btn btn--whatsapp btn--sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Send via WhatsApp (+91 7493074985)</a><a class="btn btn--accent btn--sm" href="${mailUrl}">Open HR Email (Attach CV)</a><button type="button" class="btn btn--outline btn--sm" id="copyResumeSummaryBtn">Copy Summary</button></div>`;
+      document.getElementById("copyResumeSummaryBtn")?.addEventListener("click", async (ev) => {
+        const b = ev.currentTarget;
+        try {
+          await navigator.clipboard.writeText(summary);
+          b.textContent = "Copied ✓";
+        } catch {
+          b.textContent = "Copy Failed";
+        }
+      });
+    }
+
+    form.reset();
+    clearSelectedResume();
+  });
 }

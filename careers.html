@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -294,14 +294,173 @@
       </div>
     </section>
 
+    <section class="section section--surface" id="resume-upload">
+      <div class="container">
+        <div class="section__header">
+          <span class="eyebrow">Resume Upload • Apply Online</span>
+          <h2 class="section__title">Upload Your Resume &amp; Apply Directly</h2>
+          <p class="section__subtitle">
+            Submit your updated CV/Resume for Medical Representative, Third-Party QA Coordinator, or PCD Franchise roles across Bihar &amp; India.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3>HR &amp; Recruitment Desk</h3>
+            <p>Shortlisted candidates are contacted directly by our leadership &amp; regional operations desk.</p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">Accepted Resume Formats</div>
+                  <p class="contact-item__value">PDF, DOC, DOCX, JPG, PNG (Max 3 MB)</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">HR Email</div>
+                  <p class="contact-item__value">
+                    <a href="mailto:Info.yashwalpharma@zohomail.in">Info.yashwalpharma@zohomail.in</a>
+                  </p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item__icon contact-item__icon--whatsapp" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.34 11.92-11.91a11.84 11.84 0 0 0-3.47-8.43ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.23-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-item__label">WhatsApp HR Desk</div>
+                  <p class="contact-item__value">
+                    <a href="https://wa.me/917493074985?text=Hello%20Yashwal%20HR%20Desk%2C%20I%20would%20like%20to%20share%20my%20resume%20for%20a%20career%20opportunity." target="_blank" rel="noopener noreferrer" style="color: #15803d;">
+                      Message HR on WhatsApp (+91 7493074985)
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="quote-form" id="resumeForm" novalidate>
+            <h3 style="margin-bottom: 18px;">Candidate Application &amp; Resume Form</h3>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="resumeFullName">Full Name <span>*</span></label>
+                <input type="text" id="resumeFullName" name="resumeFullName" class="form-control" placeholder="e.g., Aman Kumar" required />
+                <span class="form-error" id="resumeFullNameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resumePhone">Phone / WhatsApp <span>*</span></label>
+                <input type="tel" id="resumePhone" name="resumePhone" class="form-control" placeholder="+91 98XXXXXXXX" required />
+                <span class="form-error" id="resumePhoneError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resumeEmail">Email Address <span>*</span></label>
+                <input type="email" id="resumeEmail" name="resumeEmail" class="form-control" placeholder="candidate@email.com" required />
+                <span class="form-error" id="resumeEmailError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resumeCity">City / Preferred Territory <span>*</span></label>
+                <input type="text" id="resumeCity" name="resumeCity" class="form-control" placeholder="e.g., Aurangabad / Patna, Bihar" required />
+                <span class="form-error" id="resumeCityError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resumeRole">Applying For Role <span>*</span></label>
+                <select id="resumeRole" name="resumeRole" class="form-control" required>
+                  <option value="Medical Representative / Area Manager">Medical Representative / Area Manager</option>
+                  <option value="Third-Party & QA Coordinator">Third-Party &amp; QA Coordinator</option>
+                  <option value="PCD Franchise Manager / Executive">PCD Franchise Manager / Executive</option>
+                  <option value="General / Other Pharma Role">General / Other Pharma Role</option>
+                </select>
+                <span class="form-error" id="resumeRoleError"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resumeExperience">Experience</label>
+                <select id="resumeExperience" name="resumeExperience" class="form-control">
+                  <option value="Fresher / Graduate">Fresher / Graduate</option>
+                  <option value="1 - 2 Years in Pharma">1 – 2 Years in Pharma</option>
+                  <option value="2 - 5 Years in Pharma">2 – 5 Years in Pharma</option>
+                  <option value="5+ Years Experience">5+ Years Experience</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label class="form-label" for="resumeFile">Upload Resume / CV (PDF, DOC, DOCX, JPG, PNG) <span>*</span></label>
+                <label for="resumeFile" class="resume-dropzone" id="resumeDropzone">
+                  <input
+                    type="file"
+                    id="resumeFile"
+                    name="resumeFile"
+                    accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp"
+                    class="sr-only"
+                  />
+                  <span class="resume-dropzone__icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="17 8 12 3 7 8"></polyline>
+                      <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                  </span>
+                  <strong class="resume-dropzone__title">Click to Upload or Drag &amp; Drop Resume</strong>
+                  <span class="resume-dropzone__meta">PDF, DOC, DOCX, JPG or PNG • Max size 3 MB</span>
+                </label>
+
+                <div class="resume-file-badge" id="resumeFileBadge" hidden>
+                  <div class="resume-file-badge__info">
+                    <strong id="resumeFileName">resume.pdf</strong>
+                    <small id="resumeFileSize">0 KB</small>
+                  </div>
+                  <button type="button" id="clearResumeBtn" class="chat-chip">Remove</button>
+                </div>
+                <span class="form-error" id="resumeFileError"></span>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label class="form-label" for="resumeNotes">Cover Note / Experience Summary</label>
+                <textarea id="resumeNotes" name="resumeNotes" rows="3" class="form-control" placeholder="Share current location, territory coverage, or key achievements (optional)..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 8px;">
+              Submit Resume &amp; Application
+            </button>
+
+            <div class="form-status" id="resumeFormStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top: 10px; padding-bottom: 56px;">
       <div class="container">
         <div class="page-next-cta">
           <div>
-            <h3>Want to Apply Directly?</h3>
-            <p>Send your role application or resume details via our corporate desk form or email.</p>
+            <h3>Want to Connect With Leadership or Explore Franchise?</h3>
+            <p>Meet our Board of Directors or explore pan-India PCD &amp; distributor partnerships.</p>
           </div>
-          <a href="contact.html?intent=career" class="btn btn--white btn--sm">Open Application Form →</a>
+          <a href="opportunities.html" class="btn btn--white btn--sm">Business Opportunities →</a>
         </div>
       </div>
     </section>
@@ -519,8 +678,8 @@
   <script src="js/vendor/gsap.min.js"></script>
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/animations.js"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/app.js?v=3"></script>
   <script src="js/scene3d.js"></script>
-  <script src="js/chatbot.js?v=2"></script>
+  <script src="js/chatbot.js?v=3"></script>
 </body>
 </html>

@@ -3380,6 +3380,88 @@ button, input, select, textarea {
   color: #ffa22e;
 }
 
+/* Resume Upload Dropzone (Careers Page) */
+.resume-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 16px;
+  border: 2px dashed rgba(248, 94, 0, 0.42);
+  border-radius: 16px;
+  background: var(--wash);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.resume-dropzone:hover,
+.resume-dropzone.is-dragover {
+  border-color: var(--o);
+  background: #fff1e5;
+  transform: translateY(-1px);
+}
+
+.resume-dropzone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--grad);
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.resume-dropzone__title {
+  font-family: var(--disp);
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.resume-dropzone__meta {
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+
+.resume-file-badge {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(22, 156, 72, 0.35);
+  border-radius: 12px;
+  background: #f0fdf4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.resume-file-badge[hidden] {
+  display: none;
+}
+
+.resume-file-badge__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resume-file-badge__info strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-file-badge__info small {
+  font-size: 0.76rem;
+  color: #15803d;
+  font-weight: 600;
+}
+
 @media (max-width: 1040px) {
   .admin-stats {
     grid-template-columns: repeat(2, 1fr);

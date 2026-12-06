@@ -839,7 +839,7 @@ function bindInquiriesControls() {
       showToast("Export karne ke liye abhi koi inquiry nahi hai.");
       return;
     }
-    const cols = ["createdAt", "status", "fullName", "companyName", "phone", "email", "cityState", "dosageRequired", "batchQuantity", "targetComposition"];
+    const cols = ["createdAt", "status", "fullName", "companyName", "phone", "email", "cityState", "dosageRequired", "batchQuantity", "resumeName", "targetComposition"];
     const lines = [cols.join(",")].concat(
       adminState.inquiries.map((row) =>
         cols.map((c) => `"${String(row[c] || "").replace(/"/g, '""')}"`).join(",")
@@ -874,6 +874,13 @@ function renderInquiriesList() {
     const waReply = `https://wa.me/${waPhone}?text=${encodeURIComponent(`Namaste ${lead.fullName} ji, Yashwal Pharmaceutical Pvt. Ltd. se aapki inquiry (${lead.dosageRequired}) ke sambandh mein sampark kar rahe hain.`)}`;
     const mailReply = `mailto:${encodeURIComponent(lead.email || "")}?subject=${encodeURIComponent(`Re: ${lead.dosageRequired} - Yashwal Pharmaceutical`)}`;
 
+    const resumeBlock = lead.resumeName
+      ? `<div style="margin-top:6px;"><span class="tag tag--teal">Resume: ${escapeHtml(lead.resumeName)}${lead.resumeSize ? ` (${escapeHtml(lead.resumeSize)})` : ""}</span></div>`
+      : "";
+    const resumeBtn = lead.resumeDataUrl
+      ? `<a href="${escapeAttr(lead.resumeDataUrl)}" download="${escapeAttr(lead.resumeName || "resume")}" class="btn btn--primary btn--sm">Download Resume</a>`
+      : "";
+
     const el = document.createElement("div");
     el.className = "admin-item-card";
     el.innerHTML = `
@@ -897,8 +904,10 @@ function renderInquiriesList() {
       <div style="font-size:0.88rem;">
         <strong>Category:</strong> ${escapeHtml(lead.dosageRequired)} (${escapeHtml(lead.batchQuantity || "Standard MOQ")})<br />
         <strong>Message:</strong> ${escapeHtml(lead.targetComposition)}
+        ${resumeBlock}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${resumeBtn}
         ${waPhone ? `<a href="${waReply}" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">WhatsApp Reply</a>` : ""}
         ${lead.email ? `<a href="${mailReply}" class="btn btn--outline btn--sm">Email Reply</a>` : ""}
       </div>
