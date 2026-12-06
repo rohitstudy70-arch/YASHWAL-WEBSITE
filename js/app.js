@@ -144,6 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSpecModal();
   initChecklistCopy();
   initPartnerAndCareerCTAs();
+  initServiceEnquiryModal();
   initQuoteForm();
   initResumeUploadForm();
 });
@@ -1360,4 +1361,84 @@ function initResumeUploadForm() {
     form.reset();
     clearSelectedResume();
   });
+}
+
+/* ==========================================================================
+   Service Card Click -> Enquiry Form Modal (services.html)
+   ========================================================================== */
+function initServiceEnquiryModal() {
+  const modal = document.getElementById("serviceEnquiryModal");
+  const cards = document.querySelectorAll(".service-enquiry-card");
+  if (!modal || !cards.length) return;
+
+  const closeBtn = document.getElementById("serviceModalClose");
+  const tagEl = document.getElementById("serviceModalTag");
+  const titleEl = document.getElementById("serviceModalTitle");
+  const dosageSelect = document.getElementById("dosageRequired");
+  const batchSelect = document.getElementById("batchQuantity");
+  const noteField = document.getElementById("targetComposition");
+  const statusBox = document.getElementById("formStatus");
+
+  const closeModal = () => {
+    const finalize = () => {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+    };
+    if (typeof window.gsapCloseModal === "function") {
+      window.gsapCloseModal(modal, finalize);
+    } else {
+      finalize();
+    }
+  };
+
+  const openForCard = (card) => {
+    const serviceName = card.dataset.service || "Business Service";
+    const category = card.dataset.category || "";
+    const scope = card.dataset.scope || "";
+    const note = card.dataset.note || "";
+
+    if (tagEl) tagEl.textContent = `Service • ${serviceName}`;
+    if (titleEl) titleEl.textContent = `${serviceName} Enquiry`;
+    if (dosageSelect && category) dosageSelect.value = category;
+    if (batchSelect && scope) batchSelect.value = scope;
+    if (noteField && note) noteField.value = note;
+    if (statusBox) {
+      statusBox.className = "form-status";
+      statusBox.textContent = "";
+    }
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+    if (typeof window.gsapOpenModal === "function") {
+      window.gsapOpenModal(modal);
+    }
+    setTimeout(() => document.getElementById("fullName")?.focus(), 80);
+  };
+
+  cards.forEach((card) => {
+    card.addEventListener("click", () => openForCard(card));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openForCard(card);
+      }
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.hidden) closeModal();
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const serviceParam = params.get("service");
+  if (serviceParam) {
+    const matchingCard = Array.from(cards).find((c) =>
+      (c.dataset.service || "").toLowerCase().includes(serviceParam.toLowerCase())
+    );
+    if (matchingCard) openForCard(matchingCard);
+  }
 }

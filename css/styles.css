@@ -3462,6 +3462,27 @@ button, input, select, textarea {
   font-weight: 600;
 }
 
+.service-enquiry-card {
+  cursor: pointer;
+}
+
+.service-enquiry-card:focus-visible {
+  outline: 2px solid var(--o);
+  outline-offset: 2px;
+}
+
+.modal-dialog--wide {
+  max-width: 660px;
+}
+
+.quote-form--modal {
+  padding: 16px 0 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
 @media (max-width: 1040px) {
   .admin-stats {
     grid-template-columns: repeat(2, 1fr);
