@@ -13,15 +13,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=4" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" href="css/styles.css?v=5" as="style" />
+  <link rel="stylesheet" href="css/styles.css?v=5" />
 </head>
 <body class="admin-body">
   <!-- Auth Gate -->
   <section id="adminAuthOverlay" class="admin-auth-overlay" aria-label="Admin Sign In">
     <div class="admin-auth-card">
       <div class="admin-auth-card__brand">
-        <img src="assets/yashwal-wordmark.png" alt="Yashwal Pharmaceutical Pvt. Ltd." />
+        <img src="assets/yashwal-wordmark.png" alt="Yashwal Pharmaceutical Pvt. Ltd." fetchpriority="high" decoding="async" />
         <span class="tag tag--teal">Admin Portal</span>
       </div>
       <h1 id="authHeading" style="font-size: 1.45rem; margin-bottom: 6px;">Set Admin Passcode</h1>
@@ -58,7 +60,7 @@
     <header class="admin-topbar">
       <div class="container admin-topbar__inner">
         <div class="admin-topbar__left">
-          <img src="assets/yashwal-wordmark.png" alt="Yashwal" class="admin-topbar__logo" />
+          <img src="assets/yashwal-wordmark.png" alt="Yashwal" class="admin-topbar__logo" fetchpriority="high" decoding="async" />
           <div>
             <h1 class="admin-topbar__title">Yashwal Website Admin</h1>
             <span id="syncStatusBadge" class="admin-badge">Loaded from Live JSON</span>
@@ -441,6 +443,6 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/admin.js?v=4"></script>
+  <script defer src="js/admin.js?v=5"></script>
 </body>
 </html>

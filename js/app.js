@@ -147,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initServiceEnquiryModal();
   initQuoteForm();
   initResumeUploadForm();
+  initInstantNavigation();
 });
 
 function initYear() {
@@ -261,7 +262,22 @@ function initNavbar() {
     });
   }
 
-  function updateOnScroll() {
+  if (!isHomePage) {
+    desktopLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      const hrefFile = href.replace(/^\//, "");
+      const match = hrefFile === currentFile || (hrefFile.replace(".html", "") === currentFile.replace(".html", ""));
+      link.classList.toggle("is-active", match);
+    });
+    dropdowns.forEach((dd) => {
+      const hasActiveChild = Array.from(dd.querySelectorAll("a")).some((a) =>
+        a.classList.contains("is-active")
+      );
+      dd.querySelector(".nav-dropdown__trigger")?.classList.toggle("is-active", hasActiveChild);
+    });
+  }
+
+  function applyScrollUI() {
     if (navbar) {
       navbar.classList.toggle("is-scrolled", window.scrollY > 12);
     }
@@ -275,21 +291,7 @@ function initNavbar() {
       }
     }
 
-    if (!isHomePage) {
-      desktopLinks.forEach((link) => {
-        const href = link.getAttribute("href") || "";
-        const hrefFile = href.replace(/^\//, "");
-        const match = hrefFile === currentFile || (hrefFile.replace(".html", "") === currentFile.replace(".html", ""));
-        link.classList.toggle("is-active", match);
-      });
-      dropdowns.forEach((dd) => {
-        const hasActiveChild = Array.from(dd.querySelectorAll("a")).some((a) =>
-          a.classList.contains("is-active")
-        );
-        dd.querySelector(".nav-dropdown__trigger")?.classList.toggle("is-active", hasActiveChild);
-      });
-      return;
-    }
+    if (!isHomePage) return;
 
     const scrollPosition = window.scrollY + 130;
     let activeId = "#home";
@@ -315,8 +317,18 @@ function initNavbar() {
     });
   }
 
+  let scrollRafPending = false;
+  function updateOnScroll() {
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      scrollRafPending = false;
+      applyScrollUI();
+    });
+  }
+
   window.addEventListener("scroll", updateOnScroll, { passive: true });
-  updateOnScroll();
+  applyScrollUI();
 }
 
 /* ==========================================================================
@@ -365,6 +377,12 @@ function resolveMediaUrl(path) {
 }
 
 async function initCatalog() {
+  const hasCatalogGrid = Boolean(document.getElementById("productsGrid"));
+  if (!hasCatalogGrid) {
+    bindCatalogControls();
+    return;
+  }
+
   try {
     const previewRaw = localStorage.getItem("yashwal_cms_products_preview");
     if (previewRaw) {
@@ -379,7 +397,21 @@ async function initCatalog() {
 
   if (!state.formulations.length) {
     try {
-      const response = await fetch("data/formulations.json", { cache: "no-store" });
+      const cacheRaw = sessionStorage.getItem("yashwal_formulations_cache_v1");
+      if (cacheRaw) {
+        const cached = JSON.parse(cacheRaw);
+        if (cached && Date.now() - Number(cached.ts || 0) < 300000 && Array.isArray(cached.formulations)) {
+          state.formulations = cached.formulations;
+        }
+      }
+    } catch {
+      // ignore sessionStorage errors
+    }
+  }
+
+  if (!state.formulations.length) {
+    try {
+      const response = await fetch("data/formulations.json", { cache: "default" });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -387,6 +419,14 @@ async function initCatalog() {
       state.formulations = Array.isArray(payload.formulations)
         ? payload.formulations
         : FALLBACK_FORMULATIONS;
+      try {
+        sessionStorage.setItem(
+          "yashwal_formulations_cache_v1",
+          JSON.stringify({ ts: Date.now(), formulations: state.formulations })
+        );
+      } catch {
+        // ignore quota errors
+      }
     } catch {
       // Graceful fallback when opened directly via file:// without a local HTTP server
       state.formulations = FALLBACK_FORMULATIONS;
@@ -1005,9 +1045,31 @@ async function initDynamicSiteData() {
 
   if (!siteData) {
     try {
-      const res = await fetch("data/site-data.json", { cache: "no-store" });
+      const cacheRaw = sessionStorage.getItem("yashwal_site_data_cache_v1");
+      if (cacheRaw) {
+        const cached = JSON.parse(cacheRaw);
+        if (cached && Date.now() - Number(cached.ts || 0) < 120000 && cached.data) {
+          siteData = cached.data;
+        }
+      }
+    } catch {
+      // ignore sessionStorage errors
+    }
+  }
+
+  if (!siteData) {
+    try {
+      const res = await fetch("data/site-data.json", { cache: "default" });
       if (res.ok) {
         siteData = await res.json();
+        try {
+          sessionStorage.setItem(
+            "yashwal_site_data_cache_v1",
+            JSON.stringify({ ts: Date.now(), data: siteData })
+          );
+        } catch {
+          // ignore quota errors
+        }
       }
     } catch {
       return;
@@ -1441,4 +1503,63 @@ function initServiceEnquiryModal() {
     );
     if (matchingCard) openForCard(matchingCard);
   }
+}
+
+/* ==========================================================================
+   Instant Page Navigation Prefetch (Fallback alongside Speculation Rules)
+   ========================================================================== */
+function initInstantNavigation() {
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn?.saveData || conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") {
+    return;
+  }
+
+  const prefetched = new Set();
+  const prefetchHref = (anchor) => {
+    if (!anchor) return;
+    const rawHref = anchor.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
+      return;
+    }
+    let targetUrl;
+    try {
+      targetUrl = new URL(anchor.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname === window.location.pathname && !targetUrl.search) return;
+
+    const cleanKey = `${targetUrl.pathname}${targetUrl.search}`;
+    if (prefetched.has(cleanKey)) return;
+    prefetched.add(cleanKey);
+
+    const link = document.createElement("link");
+    link.rel = "prefetch";
+    link.as = "document";
+    link.href = targetUrl.href;
+    document.head.appendChild(link);
+  };
+
+  document.addEventListener(
+    "pointerenter",
+    (e) => {
+      const target = e.target;
+      if (target && typeof target.closest === "function") {
+        prefetchHref(target.closest("a[href]"));
+      }
+    },
+    { capture: true, passive: true }
+  );
+
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      const target = e.target;
+      if (target && typeof target.closest === "function") {
+        prefetchHref(target.closest("a[href]"));
+      }
+    },
+    { capture: true, passive: true }
+  );
 }

@@ -44,43 +44,20 @@ function initScrollProgressGSAP(gsap) {
    Hero Executive Entrance Timeline
    ========================================================================== */
 function initHeroEntranceGSAP(gsap) {
-  const hero = document.getElementById("home");
-  if (!hero) return;
+  const stage = document.querySelector("#home .hero-3d-stage");
+  if (!stage) return;
 
-  const tl = gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform" } });
-
-  tl.from(".top-strip", { y: -16, opacity: 0, duration: 0.45 })
-    .from(".navbar", { y: -14, opacity: 0, duration: 0.5 }, "-=0.3")
-    .from(
-      "#home .hero__title, #home .eyebrow, #home .hero__cin-row, #home .hero__subtitle, #home .hero__ctas, #home .hero__highlights",
-      {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08
-      },
-      "-=0.25"
-    )
-    .from(
-      ".hero-3d-stage",
-      {
-        y: 26,
-        scale: 0.96,
-        opacity: 0,
-        duration: 0.78
-      },
-      "-=0.52"
-    )
-    .from(
-      ".trust-bar__item",
-      {
-        y: 18,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.07
-      },
-      "-=0.38"
-    );
+  // Keep top-strip, navbar, and hero headline visible at t=0ms for instant LCP;
+  // animate only the 3D stage smoothly on GPU without delaying above-the-fold text.
+  gsap.from(stage, {
+    y: 14,
+    scale: 0.98,
+    opacity: 0,
+    duration: 0.36,
+    ease: "power2.out",
+    force3D: true,
+    clearProps: "transform"
+  });
 }
 
 /* ==========================================================================
@@ -92,15 +69,16 @@ function initScrollSectionsGSAP(gsap) {
   // Section Headers
   gsap.utils.toArray(".section__header").forEach((header) => {
     gsap.from(header.children, {
-      y: 22,
+      y: 14,
       opacity: 0,
-      duration: 0.65,
-      stagger: 0.08,
-      ease: "power3.out",
+      duration: 0.34,
+      stagger: 0.04,
+      ease: "power2.out",
+      force3D: true,
       clearProps: "transform",
       scrollTrigger: {
         trigger: header,
-        start: "top 86%",
+        start: "top 92%",
         once: true
       }
     });
@@ -108,11 +86,11 @@ function initScrollSectionsGSAP(gsap) {
 
   // Staggered Card Grids (supports multiple sections sharing grid classes)
   const gridConfigs = [
-    { parent: ".infra-grid", items: ".card", stagger: 0.09 },
-    { parent: ".directors-grid", items: ".director-card", stagger: 0.1 },
-    { parent: ".capabilities-grid", items: ".card", stagger: 0.08 },
-    { parent: ".cert-badges", items: ".cert-badge", stagger: 0.08 },
-    { parent: ".pillars-grid", items: ".card", stagger: 0.09 }
+    { parent: ".infra-grid", items: ".card", stagger: 0.04 },
+    { parent: ".directors-grid", items: ".director-card", stagger: 0.05 },
+    { parent: ".capabilities-grid", items: ".card", stagger: 0.04 },
+    { parent: ".cert-badges", items: ".cert-badge", stagger: 0.04 },
+    { parent: ".pillars-grid", items: ".card", stagger: 0.04 }
   ];
 
   gridConfigs.forEach(({ parent, items, stagger }) => {
@@ -120,16 +98,16 @@ function initScrollSectionsGSAP(gsap) {
       const children = container.querySelectorAll(items);
       if (!children.length) return;
       gsap.from(children, {
-        y: 28,
-        scale: 0.97,
+        y: 16,
         opacity: 0,
-        duration: 0.62,
+        duration: 0.34,
         stagger,
-        ease: "power3.out",
+        ease: "power2.out",
+        force3D: true,
         clearProps: "transform",
         scrollTrigger: {
           trigger: container,
-          start: "top 85%",
+          start: "top 92%",
           once: true
         }
       });
@@ -139,112 +117,48 @@ function initScrollSectionsGSAP(gsap) {
   // 5-Step Process Sequence
   const processGrid = document.querySelector(".process-grid");
   if (processGrid) {
-    const processTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: processGrid,
-        start: "top 84%",
-        once: true
-      }
-    });
-
-    processTl
-      .from(processGrid.querySelectorAll(".process-step"), {
-        y: 26,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.09,
-        ease: "power3.out",
-        clearProps: "transform"
-      })
-      .from(
-        processGrid.querySelectorAll(".process-step__num"),
-        {
-          scale: 0.72,
-          duration: 0.4,
-          stagger: 0.09,
-          ease: "back.out(1.7)",
-          clearProps: "transform"
-        },
-        "-=0.45"
-      );
-  }
-
-  // Two-Column Executive Panels (Responsive X on desktop, Y on mobile)
-  const mm = gsap.matchMedia();
-  mm.add("(min-width: 1041px)", () => {
-    animatePair("#about .about-summary", -24);
-    animatePair(".checklist-card", 24);
-    animatePair(".contact-info", -24);
-    animatePair(".quote-form", 24);
-  });
-
-  mm.add("(max-width: 1040px)", () => {
-    ["#about .about-summary", ".checklist-card", ".contact-info", ".quote-form"].forEach((sel) => {
-      gsap.utils.toArray(sel).forEach((el) => {
-        gsap.from(el, {
-          y: 24,
-          opacity: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          clearProps: "transform",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true }
-        });
-      });
-    });
-  });
-
-  function animatePair(selector, offsetX) {
-    gsap.utils.toArray(selector).forEach((el) => {
-      gsap.from(el, {
-        x: offsetX,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 86%",
-          once: true
-        }
-      });
-    });
-  }
-
-  // Packaging Banner, Governance Strip & Catalog Controls
-  [".catalog-controls", ".packaging-banner", "#directors .about-summary"].forEach((sel) => {
-    gsap.utils.toArray(sel).forEach((el) => {
-      gsap.from(el, {
-        y: 24,
-        opacity: 0,
-        duration: 0.65,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: el,
-          start: "top 86%",
-          once: true
-        }
-      });
-    });
-  });
-
-  // Footer Columns
-  const footerGrid = document.querySelector(".footer__grid");
-  if (footerGrid) {
-    gsap.from(footerGrid.children, {
-      y: 20,
+    gsap.from(processGrid.querySelectorAll(".process-step"), {
+      y: 16,
       opacity: 0,
-      duration: 0.55,
-      stagger: 0.08,
+      duration: 0.34,
+      stagger: 0.04,
       ease: "power2.out",
+      force3D: true,
       clearProps: "transform",
       scrollTrigger: {
-        trigger: footerGrid,
-        start: "top 90%",
+        trigger: processGrid,
+        start: "top 92%",
         once: true
       }
     });
   }
+
+  // Two-Column Executive Panels & Banners
+  [
+    "#about .about-summary",
+    ".checklist-card",
+    ".contact-info",
+    ".quote-form",
+    ".catalog-controls",
+    ".packaging-banner",
+    "#directors .about-summary"
+  ].forEach((sel) => {
+    gsap.utils.toArray(sel).forEach((el) => {
+      gsap.from(el, {
+        y: 14,
+        opacity: 0,
+        duration: 0.34,
+        ease: "power2.out",
+        force3D: true,
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 92%",
+          once: true
+        }
+      });
+    });
+  });
 }
 
 /* ==========================================================================

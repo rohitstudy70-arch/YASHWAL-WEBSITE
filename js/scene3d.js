@@ -68,22 +68,28 @@ function initHero3DStage(prefersReducedMotion) {
     container.style.cursor = "grab";
   });
 
-  window.addEventListener("pointermove", (e) => {
-    const rect = container.getBoundingClientRect();
-    if (isDragging) {
-      dragRotY += (e.clientX - prevX) * 0.008;
-      dragRotX += (e.clientY - prevY) * 0.008;
-      prevX = e.clientX;
-      prevY = e.clientY;
-      return;
-    }
+  let stageRect = container.getBoundingClientRect();
+  const refreshRect = () => {
+    stageRect = container.getBoundingClientRect();
+  };
+  window.addEventListener("resize", refreshRect, { passive: true });
 
-    if (rect.width > 0 && rect.height > 0) {
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  container.addEventListener("pointermove", (e) => {
+    if (isDragging) return;
+    if (stageRect.width > 0 && stageRect.height > 0) {
+      const nx = ((e.clientX - stageRect.left) / stageRect.width - 0.5) * 2;
+      const ny = ((e.clientY - stageRect.top) / stageRect.height - 0.5) * 2;
       targetRotY = Math.max(-0.6, Math.min(0.6, nx * 0.35));
       targetRotX = Math.max(-0.45, Math.min(0.45, ny * 0.25));
     }
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    dragRotY += (e.clientX - prevX) * 0.008;
+    dragRotX += (e.clientY - prevY) * 0.008;
+    prevX = e.clientX;
+    prevY = e.clientY;
   });
 
   // 3D Math Helpers
@@ -528,18 +534,51 @@ function initHero3DStage(prefersReducedMotion) {
   }
 
   const startTime = performance.now();
+  let isStageVisible = true;
+  let rafId = 0;
+
   function loop(now) {
+    rafId = 0;
+    if (!isStageVisible || document.hidden) return;
     const t = (now - startTime) / 1000;
     renderFrame(t);
     if (!prefersReducedMotion) {
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
     }
   }
+
+  function startLoop() {
+    if (prefersReducedMotion || rafId || !isStageVisible || document.hidden) return;
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function stopLoop() {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        isStageVisible = Boolean(entries[0]?.isIntersecting);
+        if (isStageVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.05 }
+    );
+    obs.observe(container);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
 
   if (prefersReducedMotion) {
     renderFrame(0);
   } else {
-    requestAnimationFrame(loop);
+    startLoop();
   }
 }
 
